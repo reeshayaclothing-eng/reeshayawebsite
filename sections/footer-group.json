@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer group",
@@ -8,6 +17,7 @@
         "brand": {
           "type": "brand",
           "settings": {
+            "text": "<p>Hand block printed, breathable cotton clothing for slow, sunlit days — made with artisans in Rajasthan.</p>",
             "show_social": true
           }
         },
@@ -15,14 +25,14 @@
           "type": "menu",
           "settings": {
             "heading": "Shop",
-            "menu": "main-menu"
+            "menu": "reeshaya-main-menu"
           }
         },
         "help": {
           "type": "menu",
           "settings": {
             "heading": "Help",
-            "menu": "footer"
+            "menu": "reeshaya-footer"
           }
         },
         "contact": {

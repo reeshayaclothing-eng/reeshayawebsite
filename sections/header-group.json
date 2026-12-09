@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -15,13 +24,15 @@
         "msg-2": {
           "type": "message",
           "settings": {
-            "text": "Free shipping on orders above ₹2,999"
+            "text": "Free shipping on orders above ₹2,999",
+            "link": ""
           }
         },
         "msg-3": {
           "type": "message",
           "settings": {
-            "text": "Dispatched within 24–48 hours"
+            "text": "Dispatched within 24–48 hours",
+            "link": ""
           }
         }
       },
@@ -36,9 +47,12 @@
       "type": "header",
       "settings": {
         "tagline": "Hand block printed · Made in India",
-        "menu": "main-menu",
+        "menu": "reeshaya-main-menu",
+        "highlight_item": "",
         "show_phone": false,
         "menu_image_caption": "New: the summer edit",
+        "menu_image_link": "",
+        "search_menu": "",
         "track_link": "/pages/track-order"
       }
     }
