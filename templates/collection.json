@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -5,24 +14,69 @@
       "settings": {
         "show_image": true,
         "show_description": true,
-        "chips_menu": "main-menu",
+        "chips_menu": "reeshaya-main-menu",
         "per_page": 24,
         "columns": "3",
         "enable_filtering": true,
-        "enable_sorting": true
+        "enable_sorting": true,
+        "empty_heading": "",
+        "empty_text": "",
+        "empty_button_label": "",
+        "empty_button_link": ""
       }
     },
     "promises": {
       "type": "usp-bar",
       "blocks": {
-        "p1": { "type": "item", "settings": { "icon": "block", "title": "Hand block printed", "text": "By artisans in Rajasthan" } },
-        "p2": { "type": "item", "settings": { "icon": "leaf", "title": "Pure cotton", "text": "Breathable & soft" } },
-        "p3": { "type": "item", "settings": { "icon": "truck", "title": "Ships in 24–48 hours", "text": "Free above ₹2,999" } },
-        "p4": { "type": "item", "settings": { "icon": "return", "title": "Easy size exchange", "text": "Request within 48 hours" } }
+        "p1": {
+          "type": "item",
+          "settings": {
+            "icon": "block",
+            "title": "Hand block printed",
+            "text": "By artisans in Rajasthan"
+          }
+        },
+        "p2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Pure cotton",
+            "text": "Breathable & soft"
+          }
+        },
+        "p3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Ships in 24–48 hours",
+            "text": "Free above ₹2,999"
+          }
+        },
+        "p4": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy size exchange",
+            "text": "Request within 48 hours"
+          }
+        }
       },
-      "block_order": ["p1", "p2", "p3", "p4"],
-      "settings": { "color_scheme": "sand", "padding_top": 0, "padding_bottom": 0 }
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "color_scheme": "sand",
+        "margin_top": 0,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
-  "order": ["main", "promises"]
+  "order": [
+    "main",
+    "promises"
+  ]
 }
