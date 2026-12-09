@@ -1,5 +1,5 @@
 // Reeshaya — dynamic local preview of the Shopify theme.
-// Every URL is rendered on request from ../reeshaya-theme with real catalogue data (catalog.json),
+// Every URL is rendered on request from the theme folders at the repo root with real catalogue data (catalog.json),
 // and the cart / search / recommendations endpoints behave like Shopify's, so the whole store is clickable.
 // Start: `npm run dev` in the project root  →  http://localhost:4173
 const http = require('http');
@@ -306,7 +306,7 @@ function checkoutPage() {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, ORIGIN);
   try {
-    // Theme assets straight from reeshaya-theme/assets
+    // Theme assets straight from assets/
     if (url.pathname.startsWith('/assets/')) {
       const f = path.join(THEME, 'assets', path.basename(url.pathname));
       if (!fs.existsSync(f)) return send(res, 404, 'Not found', 'text/plain');

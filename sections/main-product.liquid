@@ -257,6 +257,10 @@
           {%- when 'custom_liquid' -%}
             <div class="product__block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
 
+          {%- when '@app' -%}
+            {%- comment -%} App blocks (reviews, star ratings, size charts…) added from Customize → Add block → Apps {%- endcomment -%}
+            <div class="product__block product__app">{% render block %}</div>
+
         {%- endcase -%}
       {%- endfor -%}
     </div>
@@ -408,7 +412,8 @@
       ]
     },
     { "type": "share", "name": "Share", "limit": 1, "settings": [] },
-    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [ { "type": "liquid", "id": "custom_liquid", "label": "Liquid" } ] }
+    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [ { "type": "liquid", "id": "custom_liquid", "label": "Liquid" } ] },
+    { "type": "@app" }
   ]
 }
 {% endschema %}

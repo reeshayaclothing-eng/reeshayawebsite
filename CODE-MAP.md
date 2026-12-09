@@ -3,7 +3,7 @@
 This file maps every visible part of the Reeshaya website to the code that builds it, so a developer can find and change things quickly.
 
 - **Platform:** Shopify Online Store 2.0 theme. Liquid templates, one CSS file, one JS file. No build step, no framework, no npm needed for the theme itself.
-- **Theme folder:** `reeshaya-theme/`. Everything that gets uploaded to Shopify lives here.
+- **Theme folders:** `assets/ config/ layout/ locales/ sections/ snippets/ templates/` at the repo root. Shopify syncs these from the `main` branch via its GitHub integration.
 - **Line numbers** (`file:123`) are accurate as of this version but drift as code changes. The CSS sections have numbered headers like `/* ---------- 9. Hero ---------- */`; search for those instead.
 
 ---

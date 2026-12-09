@@ -1,10 +1,10 @@
-// Liquid engine with Shopify's filters/tags, rendering sections and templates from ../reeshaya-theme.
+// Liquid engine with Shopify's filters/tags, rendering sections and templates from the repo root.
 // Every render re-reads the theme files, so edits show up on the next refresh.
 const fs = require('fs');
 const path = require('path');
 const { Liquid, Hash } = require('liquidjs');
 
-const THEME = path.join(__dirname, '..', 'reeshaya-theme');
+const THEME = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(THEME, p), 'utf8');
 const exists = (p) => fs.existsSync(path.join(THEME, p));
 const schemaOf = (src) => { const m = src.match(/{%-?\s*schema\s*-?%}([\s\S]*?){%-?\s*endschema\s*-?%}/); return m ? JSON.parse(m[1]) : { settings: [] }; };

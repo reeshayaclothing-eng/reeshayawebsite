@@ -6,7 +6,7 @@ Design direction: contemporary Indian indie. Warm ivory, muted beige, earthy bro
 
 | Deliverable | Path |
 |---|---|
-| Theme source | `reeshaya-theme/` |
+| Theme source | repo root (`assets/`, `config/`, `layout/`, `locales/`, `sections/`, `snippets/`, `templates/`) — synced to Shopify from `main` |
 | Upload-ready zip | `reeshaya-theme.zip` |
 | WordPress → Shopify URL redirects (65) | `shopify-redirects.csv` |
 
@@ -73,7 +73,7 @@ Design direction: contemporary Indian indie. Warm ivory, muted beige, earthy bro
 npm install -g @shopify/cli
 ```
 ```powershell
-cd reeshaya-theme; shopify theme dev --store your-store.myshopify.com
+shopify theme dev --store your-store.myshopify.com
 ```
 ```powershell
 shopify theme push --unpublished
@@ -100,7 +100,7 @@ Then open http://localhost:4173. Theme edits show on refresh. To re-download the
 npm install -g @shopify/cli
 ```
 ```powershell
-cd reeshaya-theme; shopify theme dev --store your-store.myshopify.com
+shopify theme dev --store your-store.myshopify.com
 ```
 Log in when the browser asks, then open http://127.0.0.1:9292. Edits hot-reload.
 

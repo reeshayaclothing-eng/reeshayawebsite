@@ -7,6 +7,6 @@
     "dev": "node --watch-path=local-preview --watch-preserve-output local-preview/server.js",
     "start": "npm run dev",
     "refresh-products": "node local-preview/fetch-products.js",
-    "shopify": "cd reeshaya-theme && shopify theme dev"
+    "shopify": "shopify theme dev"
   }
 }
