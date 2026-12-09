@@ -1,0 +1,414 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign size_guide_block = section.blocks | where: 'type', 'size_guide' | first
+  assign stock_threshold = section.settings.low_stock_threshold
+-%}
+
+<section class="product container" data-product data-update-url="true" data-section="{{ section.id }}">
+  <div class="product__grid">
+
+    {%- comment -%} ---------- Gallery ---------- {%- endcomment -%}
+    <div class="product__media">
+      <div class="gallery gallery--{{ section.settings.gallery_layout }}" data-gallery>
+        {%- if product.media.size > 1 -%}
+          <span class="gallery__counter" aria-hidden="true"><span data-gallery-current>1</span> / {{ product.media.size }}</span>
+        {%- endif -%}
+        <div class="gallery__track" data-gallery-track>
+          {%- for media in product.media -%}
+            <div class="gallery__item gallery__item--{{ media.media_type }}" data-media-id="{{ media.id }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- liquid
+                    if forloop.first
+                      assign media_loading = 'eager'
+                    else
+                      assign media_loading = 'lazy'
+                    endif
+                  -%}
+                  {{ media | image_url: width: 1600 | image_tag: widths: '450,650,850,1100,1400,1600', sizes: '(min-width: 990px) 30vw, 100vw', loading: media_loading }}
+                  {%- if section.settings.enable_zoom -%}
+                    <button type="button" class="gallery__zoom" data-zoom="{{ media | image_url: width: 2400 }}" aria-label="Zoom image {{ forloop.index }}"></button>
+                    <span class="gallery__zoom-icon desktop-only">{% render 'icon', icon: 'zoom' %}</span>
+                  {%- endif -%}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag: loading: 'lazy' }}
+                {%- when 'video' -%}
+                  {{ media | video_tag: controls: true, playsinline: true, muted: true, loop: true, preload: 'metadata' }}
+                {%- when 'model' -%}
+                  {{ media | model_viewer_tag }}
+              {%- endcase -%}
+            </div>
+          {%- else -%}
+            <div class="gallery__item">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="gallery__dots" role="tablist" aria-label="Product images">
+            {%- for media in product.media -%}
+              <button type="button" class="gallery__dot{% if forloop.first %} is-active{% endif %}" data-gallery-dot aria-label="Show image {{ forloop.index }}"></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} ---------- Info ---------- {%- endcomment -%}
+    <div class="product__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+
+          {%- when 'breadcrumbs' -%}
+            <nav class="crumbs product__crumbs" aria-label="Breadcrumb" {{ block.shopify_attributes }}>
+              <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
+              {%- if collection -%}
+                <a href="{{ collection.url }}">{{ collection.title }}</a><span aria-hidden="true">/</span>
+              {%- elsif product.collections.size > 0 -%}
+                <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a><span aria-hidden="true">/</span>
+              {%- endif -%}
+              <span aria-current="page">{{ product.title | truncate: 40 }}</span>
+            </nav>
+
+          {%- when 'title' -%}
+            <h1 class="product__title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+
+          {%- when 'price' -%}
+            <div class="product__block product__block--tight product__price" data-product-price {{ block.shopify_attributes }}>
+              {%- render 'price', product: product, variant: current_variant -%}
+              <p class="product__tax">
+                {%- if cart.taxes_included -%}Inclusive of all taxes{%- else -%}Taxes calculated at checkout{%- endif -%}
+                {%- if shop.shipping_policy.body != blank %} · <a href="{{ shop.shipping_policy.url }}" class="text-link">Shipping</a> calculated at checkout{%- endif -%}
+              </p>
+            </div>
+
+          {%- when 'text' -%}
+            <div class="product__block product__desc-short rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when 'divider' -%}
+            <hr class="product__divider" {{ block.shopify_attributes }}>
+
+          {%- when 'stock' -%}
+            <p
+              class="stock{% unless current_variant.available %} is-out{% endunless %}"
+              data-stock
+              data-threshold="{{ stock_threshold }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if current_variant.available -%}In stock — ready to ship{%- else -%}Currently out of stock{%- endif -%}
+            </p>
+
+          {%- when 'variant_picker' -%}
+            {%- unless product.has_only_default_variant -%}
+              <div class="product__block" {{ block.shopify_attributes }}>
+                {%- for option in product.options_with_values -%}
+                  {%- liquid
+                    assign oname = option.name | downcase
+                    assign is_color = false
+                    if oname contains 'colo'
+                      assign is_color = true
+                    endif
+                    assign is_size = false
+                    if oname contains 'size'
+                      assign is_size = true
+                    endif
+                  -%}
+                  <fieldset class="opt" data-option-index="{{ forloop.index0 }}">
+                    <legend class="opt__legend">
+                      <span>{{ option.name }}:<span data-selected-value>{{ option.selected_value }}</span></span>
+                      {%- if is_size and size_guide_block -%}
+                        <button type="button" class="opt__guide" data-open="SizeGuide-{{ section.id }}">{% render 'icon', icon: 'ruler' %}Size guide</button>
+                      {%- endif -%}
+                    </legend>
+                    <div class="pills">
+                      {%- for value in option.values -%}
+                        {%- assign input_id = section.id | append: '-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0 -%}
+                        <div class="pill{% if is_color %} pill--swatch{% endif %}">
+                          <input
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="{{ section.id }}-{{ option.name | handle }}"
+                            value="{{ value | escape }}"
+                            {% if option.selected_value == value %}checked{% endif %}
+                          >
+                          <label for="{{ input_id }}" title="{{ value | escape }}">
+                            {%- if is_color -%}
+                              {%- liquid
+                                assign swatch_style = ''
+                                if value.swatch.image
+                                  assign swatch_url = value.swatch.image | image_url: width: 80
+                                  assign swatch_style = 'background-image: url(' | append: swatch_url | append: ')'
+                                elsif value.swatch.color
+                                  assign swatch_style = 'background-color: ' | append: value.swatch.color
+                                else
+                                  assign swatch_color = value | downcase | remove: ' '
+                                  assign swatch_style = 'background-color: ' | append: swatch_color
+                                endif
+                              -%}
+                              <span style="{{ swatch_style }}"></span>
+                              <span class="visually-hidden">{{ value }}</span>
+                            {%- else -%}
+                              {{ value }}
+                            {%- endif -%}
+                          </label>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+
+          {%- when 'size_guide' -%}
+            {%- if product.has_only_default_variant -%}
+              <p class="product__block product__block--tight" {{ block.shopify_attributes }}>
+                <button type="button" class="opt__guide" data-open="SizeGuide-{{ section.id }}">{% render 'icon', icon: 'ruler' %}Size guide</button>
+              </p>
+            {%- endif -%}
+
+          {%- when 'buy_buttons' -%}
+            <div class="product__block" {{ block.shopify_attributes }}>
+              {%- form 'product', product, id: form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                <div class="buy">
+                  {%- if block.settings.show_quantity -%}
+                    <div class="qty">
+                      <button type="button" class="qty__btn" data-qty-step="-1" aria-label="Decrease quantity">{% render 'icon', icon: 'minus' %}</button>
+                      <input class="qty__input" type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity">
+                      <button type="button" class="qty__btn" data-qty-step="1" aria-label="Increase quantity">{% render 'icon', icon: 'plus' %}</button>
+                    </div>
+                  {%- endif -%}
+                  <button
+                    type="submit"
+                    name="add"
+                    class="btn buy__atc"
+                    data-atc
+                    {% unless current_variant.available %}disabled{% endunless %}
+                    {% unless block.settings.show_quantity %}style="grid-column: 1 / -1"{% endunless %}
+                  >
+                    <span data-atc-label>{%- if current_variant.available -%}Add to bag{%- else -%}Sold out{%- endif -%}</span>
+                  </button>
+                  <p class="buy__error" data-form-error role="alert" hidden></p>
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    <div class="buy__dynamic">{{ form | payment_button }}</div>
+                  {%- endif -%}
+                </div>
+              {%- endform -%}
+              {%- if settings.wishlist_enable -%}
+                <button type="button" class="buy__wish" data-wishlist-toggle="{{ product.handle }}" aria-pressed="false">
+                  {%- render 'icon', icon: 'heart' -%} Add to wishlist
+                </button>
+              {%- endif -%}
+            </div>
+
+          {%- when 'notes' -%}
+            <div class="product__block notes" {{ block.shopify_attributes }}>
+              <ul role="list">
+                {%- if block.settings.line_1 != blank -%}<li>{% render 'icon', icon: 'truck' %}<span>{{ block.settings.line_1 }}</span></li>{%- endif -%}
+                {%- if block.settings.line_2 != blank -%}<li>{% render 'icon', icon: 'return' %}<span>{{ block.settings.line_2 }}</span></li>{%- endif -%}
+                {%- if block.settings.line_3 != blank -%}<li>{% render 'icon', icon: 'block' %}<span>{{ block.settings.line_3 }}</span></li>{%- endif -%}
+              </ul>
+            </div>
+
+          {%- when 'collapsible' -%}
+            {%- liquid
+              assign acc_content = blank
+              case block.settings.source
+                when 'description'
+                  assign acc_content = product.description
+                when 'page'
+                  assign acc_content = block.settings.page.content
+                when 'metafield'
+                  assign mf_ns = block.settings.mf_namespace | default: 'custom'
+                  assign mf_key = block.settings.mf_key | default: 'fabric_care'
+                  assign mf = product.metafields[mf_ns][mf_key]
+                  if mf != blank
+                    if mf.type == 'rich_text_field'
+                      assign acc_content = mf | metafield_tag
+                    else
+                      assign acc_content = mf.value | newline_to_br
+                    endif
+                  endif
+                  if acc_content == blank
+                    assign acc_content = block.settings.content
+                  endif
+                else
+                  assign acc_content = block.settings.content
+              endcase
+            -%}
+            {%- if acc_content != blank -%}
+              <details class="acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary>
+                  <span class="acc__summary-title">{% if block.settings.icon != 'none' %}{% render 'icon', icon: block.settings.icon %}{% endif %}{{ block.settings.heading }}</span>
+                  {%- render 'icon', icon: 'plus' -%}
+                </summary>
+                <div class="acc__body rte">{{ acc_content }}</div>
+              </details>
+            {%- endif -%}
+
+          {%- when 'share' -%}
+            <div class="product__block share" style="margin-top: 1.4rem" {{ block.shopify_attributes }}>
+              <span>Share</span>
+              <button type="button" data-share>{% render 'icon', icon: 'arrow-right' %}Copy / share link</button>
+              {%- if settings.contact_whatsapp != blank -%}
+                <a href="https://wa.me/?text={{ product.title | append: ' — ' | append: request.origin | append: product.url | url_encode }}" target="_blank" rel="noopener">{% render 'icon', icon: 'whatsapp' %}WhatsApp</a>
+              {%- endif -%}
+            </div>
+
+          {%- when 'custom_liquid' -%}
+            <div class="product__block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} ---------- Size guide drawer ---------- {%- endcomment -%}
+  {%- if size_guide_block -%}
+    <div class="drawer" id="SizeGuide-{{ section.id }}" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Size guide">
+      <div class="drawer__overlay" data-close></div>
+      <div class="drawer__panel">
+        <div class="drawer__head">
+          <h2 class="h3">Size guide</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close size guide">{% render 'icon', icon: 'close' %}</button>
+        </div>
+        <div class="drawer__body rte">
+          {%- if size_guide_block.settings.page != blank -%}
+            {{ size_guide_block.settings.page.content }}
+          {%- else -%}
+            <p class="muted">All measurements are body measurements in inches. Between sizes? Size up for a relaxed fit.</p>
+            <table class="size-table">
+              <thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead>
+              <tbody>
+                <tr><td>XS</td><td>32</td><td>26</td><td>36</td></tr>
+                <tr><td>S</td><td>34</td><td>28</td><td>38</td></tr>
+                <tr><td>M</td><td>36</td><td>30</td><td>40</td></tr>
+                <tr><td>L</td><td>38</td><td>32</td><td>42</td></tr>
+                <tr><td>XL</td><td>40</td><td>34</td><td>44</td></tr>
+                <tr><td>XXL</td><td>42</td><td>36</td><td>46</td></tr>
+              </tbody>
+            </table>
+            <h3 class="h4">How to measure</h3>
+            <p><strong>Bust:</strong> around the fullest part of your chest.<br><strong>Waist:</strong> around your natural waistline.<br><strong>Hip:</strong> around the fullest part of your hips.</p>
+            <p class="muted small">Need help choosing? Message us{% if settings.contact_whatsapp != blank %} on <a href="https://wa.me/{{ settings.contact_whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %} and we'll guide you.</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ---------- Sticky add to bag (mobile) ---------- {%- endcomment -%}
+  {%- if section.settings.sticky_atc -%}
+    <div class="sticky-atc" data-sticky-bar aria-hidden="true">
+      <div class="sticky-atc__info">
+        <p class="sticky-atc__title">{{ product.title | escape }}</p>
+        <div data-product-price>{%- render 'price', product: product, variant: current_variant -%}</div>
+      </div>
+      <button type="button" class="btn" data-sticky-atc tabindex="-1" {% unless current_variant.available %}disabled{% endunless %}>
+        <span data-atc-label>{%- if current_variant.available -%}Add to bag{%- else -%}Sold out{%- endif -%}</span>
+      </button>
+    </div>
+  {%- endif -%}
+
+  <script type="application/json" data-product-json>
+    {
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id }},
+            "available": {{ v.available | json }},
+            "options": {{ v.options | json }},
+            "price": {{ v.price | money | json }},
+            "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},
+            "save": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price | floor }}{% else %}0{% endif %},
+            "media": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %},
+            "qty": {% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}{{ v.inventory_quantity }}{% else %}null{% endif %}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select", "id": "gallery_layout", "label": "Desktop gallery",
+      "options": [
+        { "value": "grid", "label": "Two-column grid" },
+        { "value": "feature", "label": "Large first image + grid" },
+        { "value": "stack", "label": "Single column" }
+      ],
+      "default": "grid"
+    },
+    { "type": "checkbox", "id": "enable_zoom", "label": "Click image to zoom", "default": true },
+    { "type": "checkbox", "id": "sticky_atc", "label": "Sticky add-to-bag bar on mobile", "default": true },
+    { "type": "range", "id": "low_stock_threshold", "label": "Show \"only X left\" at or below", "min": 1, "max": 20, "step": 1, "default": 5, "info": "Requires inventory tracking." }
+  ],
+  "blocks": [
+    { "type": "breadcrumbs", "name": "Breadcrumbs", "limit": 1, "settings": [] },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [] },
+    { "type": "text", "name": "Text", "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Short product highlight. Connect a metafield for per-product text.</p>" } ] },
+    { "type": "divider", "name": "Divider", "settings": [] },
+    { "type": "stock", "name": "Stock status", "limit": 1, "settings": [] },
+    { "type": "variant_picker", "name": "Variant picker", "limit": 1, "settings": [] },
+    {
+      "type": "size_guide", "name": "Size guide", "limit": 1,
+      "settings": [
+        { "type": "page", "id": "page", "label": "Size guide page", "info": "Optional. Leave empty to use the built-in women's size chart (S/34 – XL/40)." }
+      ]
+    },
+    {
+      "type": "buy_buttons", "name": "Buy buttons", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show \"Buy it now\" button", "default": true, "info": "Uses the payment methods configured in Shopify." }
+      ]
+    },
+    {
+      "type": "notes", "name": "Delivery notes", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "line_1", "label": "Line 1 (truck)", "default": "Dispatched within 24–48 hours · Free shipping above ₹2,999" },
+        { "type": "text", "id": "line_2", "label": "Line 2 (return)", "default": "Size exchange within 48 hours of delivery" },
+        { "type": "text", "id": "line_3", "label": "Line 3 (block)", "default": "Hand block printed — slight irregularities are part of its charm" }
+      ]
+    },
+    {
+      "type": "collapsible", "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" }, { "value": "leaf", "label": "Leaf" }, { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" }, { "value": "ruler", "label": "Ruler" }, { "value": "block", "label": "Printing block" },
+            { "value": "sparkle", "label": "Sparkle" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select", "id": "source", "label": "Content",
+          "options": [
+            { "value": "description", "label": "Product description" },
+            { "value": "custom", "label": "Custom text below" },
+            { "value": "page", "label": "Page content" },
+            { "value": "metafield", "label": "Product metafield (falls back to custom text)" }
+          ],
+          "default": "custom"
+        },
+        { "type": "text", "id": "mf_namespace", "label": "Metafield namespace", "default": "custom" },
+        { "type": "text", "id": "mf_key", "label": "Metafield key", "default": "fabric_care", "info": "Create it in Settings → Custom data → Products (rich text or multi-line text)." },
+        { "type": "richtext", "id": "content", "label": "Custom text", "info": "Tip: connect a product metafield (dynamic source) for per-product fabric & care." },
+        { "type": "page", "id": "page", "label": "Page" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    { "type": "share", "name": "Share", "limit": 1, "settings": [] },
+    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [ { "type": "liquid", "id": "custom_liquid", "label": "Liquid" } ] }
+  ]
+}
+{% endschema %}

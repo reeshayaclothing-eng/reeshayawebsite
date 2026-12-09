@@ -1,0 +1,106 @@
+{%- comment -%}
+  Service cards — e.g. the Blouses page: "buy our fabric / bring your own cloth / aari work /
+  readymade coming soon". Each card: icon, title, text, optional small badge.
+  Buttons: WhatsApp chat with a pre-filled message (uses Theme settings → Contact → WhatsApp)
+  and an optional second link.
+{%- endcomment -%}
+<section id="{{ section.settings.anchor | default: 'services' | handleize }}" class="section scheme-{{ section.settings.color_scheme }}{% if section.settings.pattern %} pattern-bg{% endif %}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- render 'section-head',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      align: 'center'
+    -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="svc reveal" role="list" style="--cols: {{ section.blocks.size | at_most: 4 }}">
+        {%- for block in section.blocks -%}
+          <li class="svc__card{% if block.settings.badge != blank %} svc__card--soon{% endif %}" {{ block.shopify_attributes }}>
+            <span class="svc__icon">{% render 'icon', icon: block.settings.icon %}</span>
+            {%- if block.settings.badge != blank -%}<span class="svc__badge">{{ block.settings.badge }}</span>{%- endif -%}
+            <h3 class="svc__title">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}<p class="svc__text">{{ block.settings.text }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- liquid
+      assign show_wa = false
+      if section.settings.whatsapp_label != blank and settings.contact_whatsapp != blank
+        assign show_wa = true
+      endif
+    -%}
+    {%- if show_wa or section.settings.button_label != blank or section.settings.note != blank -%}
+      <div class="svc__actions">
+        {%- if show_wa -%}
+          <a href="https://wa.me/{{ settings.contact_whatsapp }}?text={{ section.settings.whatsapp_message | url_encode }}" class="btn" target="_blank" rel="noopener">{% render 'icon', icon: 'whatsapp' %}<span>{{ section.settings.whatsapp_label }}</span></a>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--outline">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.note != blank -%}<p class="svc__note">{{ section.settings.note }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Service cards",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for links like #services)", "default": "services" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Made for you" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Your blouse, <em>your way</em>" },
+    { "type": "inline_richtext", "id": "text", "label": "Intro text" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button label", "default": "Customise on WhatsApp", "info": "Uses the WhatsApp number in Theme settings → Contact. Leave empty to hide." },
+    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp pre-filled message", "default": "Hi Reeshaya! I'd like to get a blouse customised." },
+    { "type": "text", "id": "button_label", "label": "Second button label" },
+    { "type": "url", "id": "button_link", "label": "Second button link" },
+    { "type": "text", "id": "note", "label": "Small note under the buttons" },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "checkbox", "id": "pattern", "label": "Subtle block-print pattern background", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "block", "label": "Printing block" }, { "value": "hand", "label": "Hand" }, { "value": "sparkle", "label": "Sparkle (embroidery)" },
+            { "value": "package", "label": "Package" }, { "value": "ruler", "label": "Measuring tape" }, { "value": "leaf", "label": "Leaf" },
+            { "value": "clock", "label": "Clock" }, { "value": "check", "label": "Tick" }
+          ],
+          "default": "block"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Choose our fabric" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "badge", "label": "Small badge (e.g. Coming soon)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service cards",
+      "blocks": [
+        { "type": "card", "settings": { "icon": "block", "title": "Choose our fabric", "text": "Pick any of our hand block prints and buy the cloth right here." } },
+        { "type": "card", "settings": { "icon": "hand", "title": "Or bring your own", "text": "Have a fabric you love? Bring it in and we'll stitch it for you." } },
+        { "type": "card", "settings": { "icon": "sparkle", "title": "Aari work", "text": "Add hand aari embroidery to the neckline, sleeves or all over." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

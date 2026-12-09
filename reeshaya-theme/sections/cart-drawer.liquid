@@ -1,0 +1,65 @@
+<div class="drawer" id="CartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping bag">
+  <div class="drawer__overlay" data-close></div>
+  <div class="drawer__panel">
+    <div class="cart-drawer" data-cart-drawer-inner data-cart-count="{{ cart.item_count }}">
+      <div class="drawer__head">
+        <h2 class="h3">Your bag <sup>({{ cart.item_count }})</sup></h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close bag">{% render 'icon', icon: 'close' %}</button>
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        {%- render 'free-shipping' -%}
+
+        <div class="drawer__body">
+          {%- for item in cart.items -%}
+            {%- render 'cart-item', item: item, index: forloop.index -%}
+          {%- endfor -%}
+        </div>
+
+        <div class="drawer__foot">
+          {%- if settings.cart_show_discount -%}
+            {%- render 'cart-discount', id: 'drawer' -%}
+          {%- endif -%}
+          <div class="totals">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <div class="totals__row totals__row--discount">
+                <span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span>
+              </div>
+            {%- endfor -%}
+            <div class="totals__row totals__row--total">
+              <span>Subtotal</span><span>{{ cart.total_price | money }}</span>
+            </div>
+          </div>
+          <p class="totals__note">
+            {%- if cart.taxes_included -%}Inclusive of all taxes.{%- else -%}Taxes calculated at checkout.{%- endif %}
+            Shipping is calculated at checkout.
+          </p>
+          <form action="{{ routes.cart_url }}" method="post" id="CartDrawerCheckout">
+            <button type="submit" name="checkout" class="btn btn--block">
+              {%- render 'icon', icon: 'shield' -%} Secure checkout
+            </button>
+          </form>
+          <div class="cart-drawer__links">
+            <a href="{{ routes.cart_url }}" class="link-arrow">View bag &amp; add a note {% render 'icon', icon: 'arrow-right' %}</a>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="drawer__body">
+          <div class="empty">
+            {%- render 'motif', type: 'rosette' -%}
+            <h3 class="h3">Your bag is empty</h3>
+            <p>Hand block prints, breathable cotton and silhouettes made for every day are waiting.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn">Start shopping</a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

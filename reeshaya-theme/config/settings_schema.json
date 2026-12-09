@@ -1,0 +1,149 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Reeshaya",
+    "theme_version": "1.0.0",
+    "theme_author": "Reeshaya Clothing",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Transparent PNG or SVG works best. Leave empty to use the R monogram wordmark below." },
+      { "type": "checkbox", "id": "use_monogram", "label": "Use the Reeshaya logo artwork", "default": true, "info": "Shows the bundled Reeshaya logo (dress + R + eeshaya) in the header, menu, footer, password page and gift card. Turn off to show the store name as text." },
+      { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 60, "max": 260, "step": 2, "unit": "px", "default": 150 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square image, 64 × 64px recommended." }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "paragraph", "content": "Earthy, block-print inspired palette. Sections pick one of five colour schemes built from these values." },
+      { "type": "color", "id": "color_bg", "label": "Background — warm ivory", "default": "#F7F1E8" },
+      { "type": "color", "id": "color_surface", "label": "Surface — muted beige", "default": "#EEE3D3" },
+      { "type": "color", "id": "color_text", "label": "Text — earthy brown", "default": "#3B261C" },
+      { "type": "color", "id": "color_muted", "label": "Secondary text", "default": "#7D6656" },
+      { "type": "color", "id": "color_accent", "label": "Accent — soft terracotta", "default": "#B4583B" },
+      { "type": "color", "id": "color_olive", "label": "Olive accent", "default": "#6F6B3D" },
+      { "type": "color", "id": "color_dark", "label": "Deep brown (dark sections & footer)", "default": "#3E2519" },
+      { "type": "color", "id": "color_dark_text", "label": "Text on deep brown", "default": "#F3E9DA" },
+      { "type": "color", "id": "color_sale", "label": "Sale / discount", "default": "#A3402A" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font",
+        "label": "Heading font",
+        "options": [
+          { "value": "cormorant", "label": "Cormorant Garamond (editorial)" },
+          { "value": "playfair", "label": "Playfair Display" },
+          { "value": "fraunces", "label": "Fraunces" },
+          { "value": "marcellus", "label": "Marcellus" }
+        ],
+        "default": "cormorant"
+      },
+      {
+        "type": "select",
+        "id": "body_font",
+        "label": "Body font",
+        "options": [
+          { "value": "jost", "label": "Jost" },
+          { "value": "karla", "label": "Karla" },
+          { "value": "dm_sans", "label": "DM Sans" },
+          { "value": "work_sans", "label": "Work Sans" }
+        ],
+        "default": "jost"
+      },
+      { "type": "range", "id": "heading_scale", "label": "Heading size", "min": 80, "max": 130, "step": 5, "unit": "%", "default": 100 }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1100, "max": 1600, "step": 20, "unit": "px", "default": 1360 },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button corners",
+        "options": [
+          { "value": "square", "label": "Square" },
+          { "value": "soft", "label": "Soft" },
+          { "value": "pill", "label": "Pill" }
+        ],
+        "default": "square"
+      },
+      { "type": "checkbox", "id": "reveal_animations", "label": "Gentle fade-in on scroll", "default": true }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_ratio",
+        "label": "Image ratio",
+        "options": [
+          { "value": "portrait", "label": "Portrait (3:4)" },
+          { "value": "tall", "label": "Tall (2:3)" },
+          { "value": "square", "label": "Square" }
+        ],
+        "default": "portrait"
+      },
+      { "type": "checkbox", "id": "card_secondary_image", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_quick_add", "label": "Enable quick add (size buttons on hover)", "default": true },
+      { "type": "checkbox", "id": "card_show_sizes", "label": "Show available sizes under title", "default": false },
+      { "type": "number", "id": "new_badge_days", "label": "Show \"New\" badge for products published within (days)", "default": 21, "info": "Set 0 to hide. Products tagged \"new\" always show the badge." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "After adding to bag",
+        "options": [
+          { "value": "drawer", "label": "Open bag drawer" },
+          { "value": "page", "label": "Go to cart page" }
+        ],
+        "default": "drawer"
+      },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (in store currency)", "default": 2999, "info": "Shows a progress bar in the bag. Set 0 to hide. Configure the matching free rate in Settings → Shipping and delivery." },
+      { "type": "checkbox", "id": "cart_show_note", "label": "Show order note on cart page", "default": true },
+      { "type": "checkbox", "id": "cart_show_discount", "label": "Show discount code box in the bag", "default": true, "info": "On the cart page and in the bag drawer. Codes are saved on the Shopify cart and carried into checkout." },
+      { "type": "text", "id": "discount_code", "label": "First-order discount code", "default": "FIRST10", "info": "Shown as a one-tap hint under the discount box. Create the same code in Shopify Admin → Discounts, or it will be rejected." },
+      { "type": "text", "id": "discount_hint", "label": "Discount hint", "default": "First order? Use code [code] for 10% off.", "info": "[code] becomes a button that applies the code." }
+    ]
+  },
+  {
+    "name": "Wishlist",
+    "settings": [
+      { "type": "checkbox", "id": "wishlist_enable", "label": "Enable wishlist", "default": true, "info": "Saved in the shopper's browser. Create a page with handle \"wishlist\" using the \"page.wishlist\" template." },
+      { "type": "text", "id": "wishlist_url", "label": "Wishlist page URL", "default": "/pages/wishlist" }
+    ]
+  },
+  {
+    "name": "Store contact",
+    "settings": [
+      { "type": "paragraph", "content": "Used in the footer, contact page, FAQ and order-tracking page." },
+      { "type": "text", "id": "contact_email", "label": "Email", "default": "reeshaya.official@gmail.com" },
+      { "type": "text", "id": "contact_phone", "label": "Phone", "default": "+91 77188 70890" },
+      { "type": "text", "id": "contact_whatsapp", "label": "WhatsApp number (digits with country code)", "default": "917718870890", "info": "Used for the WhatsApp chat link. Leave empty to hide." },
+      { "type": "textarea", "id": "contact_address", "label": "Address", "default": "Vashi, Navi Mumbai" },
+      { "type": "text", "id": "contact_hours", "label": "Hours", "info": "Leave empty to hide." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram", "default": "https://www.instagram.com/reeshayaclothing/" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook", "default": "https://www.facebook.com/people/Reeshaya-clothing/61590499421464/" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube" }
+    ]
+  }
+]

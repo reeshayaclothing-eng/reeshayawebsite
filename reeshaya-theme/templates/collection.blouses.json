@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_image": true,
+        "show_description": false,
+        "chips_menu": "main-menu",
+        "per_page": 24,
+        "columns": "3",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "empty_heading": "Readymade blouses, <em>coming soon</em>",
+        "empty_text": "Ready-to-wear hand block printed blouses are on their way. Until then, we'll make one just for you.",
+        "empty_button_label": "Get yours customised",
+        "empty_button_link": "#custom-blouses"
+      }
+    },
+    "services": {
+      "type": "service-cards",
+      "blocks": {
+        "fabric": { "type": "card", "settings": { "icon": "block", "title": "Choose our fabric", "text": "Pick any of our hand block prints — Ikkat, Kalamkari, Bagru, Dabu or Vanaspati — and buy the cloth right here." } },
+        "own": { "type": "card", "settings": { "icon": "hand", "title": "Or bring your own cloth", "text": "Have a saree piece or fabric you love? Bring it to us and we'll stitch your blouse in it." } },
+        "aari": { "type": "card", "settings": { "icon": "sparkle", "title": "Aari work", "text": "Add hand aari embroidery on the neckline, sleeves or back to make it truly yours." } },
+        "ready": { "type": "card", "settings": { "icon": "package", "title": "Readymade blouses", "text": "Ready-to-wear hand block printed blouses are on their way.", "badge": "Coming soon" } }
+      },
+      "block_order": ["fabric", "own", "aari", "ready"],
+      "settings": {
+        "anchor": "custom-blouses",
+        "eyebrow": "Custom blouses",
+        "heading": "Your blouse, <em>made to measure</em>",
+        "text": "Stitched to your measurements and your design — in our fabric or yours.",
+        "whatsapp_label": "Customise on WhatsApp",
+        "whatsapp_message": "Hi Reeshaya! I'd like to get a blouse customised.",
+        "button_label": "Browse our prints",
+        "button_link": "/#prints",
+        "note": "Share your design, neckline and sleeve style — we'll take it from there.",
+        "color_scheme": "sand",
+        "pattern": true,
+        "padding_top": 56,
+        "padding_bottom": 88
+      }
+    },
+    "promises": {
+      "type": "usp-bar",
+      "blocks": {
+        "p1": { "type": "item", "settings": { "icon": "block", "title": "Hand block printed", "text": "By artisans in Rajasthan" } },
+        "p2": { "type": "item", "settings": { "icon": "hand", "title": "Made to measure", "text": "Stitched to your size" } },
+        "p3": { "type": "item", "settings": { "icon": "sparkle", "title": "Aari work", "text": "Hand embroidery on request" } },
+        "p4": { "type": "item", "settings": { "icon": "leaf", "title": "Pure cotton", "text": "Breathable & soft" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "color_scheme": "ivory", "padding_top": 0, "padding_bottom": 0 }
+    }
+  },
+  "order": ["main", "services", "promises"]
+}

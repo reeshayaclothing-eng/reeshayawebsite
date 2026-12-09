@@ -1,0 +1,12 @@
+{%- comment -%}
+  Image for hero slides: uses the merchant's image if chosen, otherwise the
+  Reeshaya photo bundled with the theme (when "Use Reeshaya sample photos" is on).
+  Params: image, asset, alt, sizes, loading, show (boolean), w, h
+{%- endcomment -%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1400 | image_tag: widths: '300,450,600,800,1000,1200,1400', sizes: sizes, loading: loading, alt: alt }}
+{%- elsif show -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" width="{{ w | default: 900 }}" height="{{ h | default: 1100 }}" loading="{{ loading | default: 'lazy' }}">
+{%- else -%}
+  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

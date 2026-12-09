@@ -1,0 +1,19 @@
+{%- if settings.social_instagram != blank or settings.social_facebook != blank or settings.social_pinterest != blank or settings.social_youtube != blank or settings.contact_whatsapp != blank -%}
+  <div class="socials">
+    {%- if settings.social_instagram != blank -%}
+      <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', icon: 'instagram' %}</a>
+    {%- endif -%}
+    {%- if settings.social_facebook != blank -%}
+      <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', icon: 'facebook' %}</a>
+    {%- endif -%}
+    {%- if settings.contact_whatsapp != blank -%}
+      <a href="https://wa.me/{{ settings.contact_whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', icon: 'whatsapp' %}</a>
+    {%- endif -%}
+    {%- if settings.social_pinterest != blank -%}
+      <a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest">{% render 'icon', icon: 'pinterest' %}</a>
+    {%- endif -%}
+    {%- if settings.social_youtube != blank -%}
+      <a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', icon: 'youtube' %}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

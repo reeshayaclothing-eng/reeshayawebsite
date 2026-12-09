@@ -1,0 +1,44 @@
+<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="newsletter{% if section.settings.pattern %} pattern-bg{% endif %} reveal">
+      {%- render 'motif', type: 'rosette' -%}
+      {%- if section.settings.heading != blank -%}<h2 class="h2" style="margin-top: 1rem;">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="newsletter__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- form 'customer', id: 'NewsletterForm', class: 'newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-msg form-msg--success" role="status">Thank you for joining — look out for a little hello in your inbox.</p>
+        {%- elsif form.errors -%}
+          <p class="form-msg form-msg--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        <div class="inline-form">
+          <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">Email address</label>
+          <input id="NewsletterEmail-{{ section.id }}" class="input" type="email" name="contact[email]" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit">Subscribe {% render 'icon', icon: 'arrow-right' %}</button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Join the <em>Reeshaya</em> circle" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Be first to see new prints and restocks. Subscribers get 10% off their first order with code <strong>FIRST10</strong>.</p>" },
+    { "type": "checkbox", "id": "pattern", "label": "Block-print pattern background", "default": true },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

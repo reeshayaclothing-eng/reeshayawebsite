@@ -1,0 +1,95 @@
+<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- render 'section-head',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      align: 'center'
+    -%}
+
+    <div class="clist reveal" style="--cols: {{ section.blocks.size | at_most: 6 | at_least: 3 }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          assign img = block.settings.image | default: c.featured_image
+          assign title = block.settings.title | default: c.title
+          assign url = c.url | default: '#'
+        -%}
+        <a href="{{ url }}" class="clist__item" {{ block.shopify_attributes }}>
+          <div class="media clist__media shape-{{ section.settings.shape }}">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300,450,600,800', sizes: '(min-width: 990px) 20vw, (min-width: 750px) 30vw, 44vw', loading: 'lazy' }}
+            {%- elsif block.settings.image_asset != blank -%}
+              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ title | escape }}" width="840" height="1148" loading="lazy">
+            {%- elsif img != blank -%}
+              {{ img | image_url: width: 800 | image_tag: widths: '300,450,600,800', sizes: '(min-width: 990px) 20vw, (min-width: 750px) 30vw, 44vw', loading: 'lazy' }}
+            {%- else -%}
+              {%- assign ph = forloop.index | modulo: 6 | plus: 1 -%}
+              {{ 'collection-' | append: ph | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          {%- if block.settings.badge != blank and section.settings.shape == 'arch' -%}
+            <svg class="arch-badge" viewBox="0 0 200 100" aria-hidden="true">
+              <path id="Arc-{{ block.id }}" class="band-path" d="M32.6,43.4 A88,88 0 0 1 167.4,43.4" fill="none" stroke-width="15" stroke-linecap="round"/>
+              <text dy="2.6"><textPath href="#Arc-{{ block.id }}" startOffset="50%" text-anchor="middle">{{ block.settings.badge | upcase }}</textPath></text>
+            </svg>
+          {%- endif -%}
+          <span class="clist__title">{{ title | default: 'Collection title' }}</span>
+          <span class="clist__cta">Explore</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection arches",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by category" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "A collection for <em>every chapter</em>" },
+    {
+      "type": "select", "id": "shape", "label": "Image shape",
+      "options": [
+        { "value": "arch", "label": "Arch" },
+        { "value": "mehrab", "label": "Mehrab (pointed arch)" },
+        { "value": "circle", "label": "Circle" },
+        { "value": "rounded", "label": "Soft rectangle" }
+      ],
+      "default": "arch"
+    },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image override" },
+        { "type": "text", "id": "image_asset", "label": "Bundled photo file", "info": "Theme asset used when no image override is chosen, e.g. category-kurtas.jpg. Empty = the collection's first product photo." },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "text", "id": "badge", "label": "Curved badge (arch shape only)", "info": "e.g. \"Signature\" or \"New\"" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection arches",
+      "blocks": [
+        { "type": "collection" }, { "type": "collection" }, { "type": "collection" },
+        { "type": "collection" }, { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

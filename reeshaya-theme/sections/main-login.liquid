@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="account-auth">
+    {%- render 'motif', type: 'divider' -%}
+
+    <div id="LoginPanel">
+      <h1 class="h1">Welcome back</h1>
+      <p class="account-auth__sub">Log in to track orders, save addresses and check out faster.</p>
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field">
+          <label for="LoginEmail">Email</label>
+          <input id="LoginEmail" class="input" type="email" name="customer[email]" autocomplete="email" autocapitalize="off" required>
+        </div>
+        {%- if form.password_needed -%}
+          <div class="field">
+            <label for="LoginPassword">Password</label>
+            <input id="LoginPassword" class="input" type="password" name="customer[password]" autocomplete="current-password" required>
+          </div>
+          <p style="margin: -.4rem 0 1.4rem; font-size: .85rem;"><a href="#RecoverPanel" class="text-link" onclick="document.getElementById('LoginPanel').hidden=true;document.getElementById('RecoverPanel').hidden=false;return false;">Forgot your password?</a></p>
+        {%- endif -%}
+        <button type="submit" class="btn btn--block">Log in</button>
+      {%- endform -%}
+      <p class="account-auth__alt">New here? <a href="{{ routes.account_register_url }}">Create an account</a></p>
+
+      {%- if shop.checkout.guest_login -%}
+        <hr class="product__divider" style="margin-top: 2rem;">
+        {%- form 'guest_login' -%}
+          <button type="submit" class="btn btn--outline btn--block">Continue as guest</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    <div id="RecoverPanel" hidden>
+      <h2 class="h1" style="text-align: center;">Reset password</h2>
+      <p class="account-auth__sub">We'll email you a link to set a new password.</p>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-msg form-msg--success" role="status">Check your inbox — a reset link is on its way.</p>
+        {%- endif -%}
+        {%- if form.errors -%}<div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field">
+          <label for="RecoverEmail">Email</label>
+          <input id="RecoverEmail" class="input" type="email" name="email" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn btn--block">Send reset link</button>
+      {%- endform -%}
+      <p class="account-auth__alt"><a href="#LoginPanel" onclick="document.getElementById('RecoverPanel').hidden=true;document.getElementById('LoginPanel').hidden=false;return false;">Back to log in</a></p>
+    </div>
+
+    <script>
+      if (window.location.hash === '#recover') {
+        document.getElementById('LoginPanel').hidden = true;
+        document.getElementById('RecoverPanel').hidden = false;
+      }
+    </script>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Login", "settings": [] }
+{% endschema %}

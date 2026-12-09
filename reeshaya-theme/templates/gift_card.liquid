@@ -1,0 +1,35 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Your {{ gift_card.balance | money }} gift card from {{ shop.name }}</title>
+    <meta name="robots" content="noindex">
+    {%- render 'theme-fonts' -%}
+    {%- render 'css-variables' -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="pw pattern-bg">
+      <div class="pw__inner">
+        <p style="margin-bottom: 1.5rem;">{%- render 'brand-mark', style: 'font-size: 2.6rem' -%}</p>
+        {%- render 'motif', type: 'divider' -%}
+        <h1 class="h2">Here's your gift card</h1>
+        <p class="h1" style="color: var(--c-accent); margin: 1rem 0;">{{ gift_card.balance | money }}</p>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="form-msg form-msg--error">This gift card is {% if gift_card.expired %}expired{% else %}disabled{% endif %}.</p>
+        {%- endif -%}
+        <p class="muted">Use this code at checkout:</p>
+        <p style="font-size: 1.5rem; letter-spacing: .2em; padding: 1rem 1.5rem; border: 1px dashed var(--c-accent); margin: .8rem auto 1.5rem; display: inline-block;">{{ gift_card.code | format_code }}</p>
+        {%- if gift_card.expires_on -%}<p class="small muted">Valid until {{ gift_card.expires_on | date: '%d %B %Y' }}</p>{%- endif -%}
+        <div style="display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+          <a href="{{ shop.url }}" class="btn">Start shopping</a>
+          <button type="button" class="btn btn--outline" onclick="window.print()">Print</button>
+          {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}" class="btn btn--outline">Add to Apple Wallet</a>{%- endif -%}
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

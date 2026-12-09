@@ -1,0 +1,7 @@
+{%- comment -%}
+  Rendered via the Section Rendering API from /products/{handle}?section_id=wishlist-card
+  to build the wishlist page with the same card markup as the rest of the store.
+{%- endcomment -%}
+{%- if product -%}
+  {%- render 'product-card', product: product -%}
+{%- endif -%}

@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": { "show_discount": true, "show_additional": true }
+    },
+    "upsell": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Before you go",
+        "heading": "Pair it <em>with</em>",
+        "collection": "best-sellers",
+        "limit": 8,
+        "layout": "carousel",
+        "heading_align": "left",
+        "show_view_all": false,
+        "color_scheme": "sand",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": ["main", "upsell"]
+}

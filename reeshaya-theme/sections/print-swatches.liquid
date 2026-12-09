@@ -1,0 +1,94 @@
+{%- comment -%}
+  "Shop by print" — circular fabric swatches. Each links to a collection, or to a
+  store search for the print name. Cover: the chosen image, else the bundled
+  photo (image_asset), else a coloured block-print disc.
+{%- endcomment -%}
+<section id="prints" class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- render 'section-head',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      align: 'center'
+    -%}
+    {%- if section.settings.custom_note != blank -%}
+      <p class="prints__custom">{{ section.settings.custom_note }}</p>
+    {%- endif -%}
+    <div class="prints reveal" style="--cols: {{ section.blocks.size | at_most: 6 | at_least: 3 }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.collection != blank
+            assign print_url = block.settings.collection.url
+          else
+            assign print_term = block.settings.search_term | default: block.settings.title
+            assign print_q = print_term | url_encode
+            assign print_url = routes.search_url | append: '?options%5Bprefix%5D=last&q=' | append: print_q
+          endif
+        -%}
+        <a href="{{ print_url }}" class="print" style="--swatch: {{ block.settings.color }};" {{ block.shopify_attributes }}>
+          <span class="print__disc">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 500 | image_tag: widths: '200,320,500', sizes: '(min-width: 990px) 16vw, 38vw', loading: 'lazy', alt: block.settings.title }}
+            {%- elsif block.settings.image_asset != blank -%}
+              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }} fabrics" width="600" height="600" loading="lazy">
+            {%- else -%}
+              <span class="print__pattern" aria-hidden="true"></span>
+            {%- endif -%}
+          </span>
+          <span class="print__name">{{ block.settings.title }}</span>
+          {%- if block.settings.origin != blank -%}<span class="print__origin">{{ block.settings.origin }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by print",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Rooted in craft" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by <em>print</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Every technique carries a story — find the one that speaks to you." },
+    { "type": "text", "id": "custom_note", "label": "Customise line", "default": "Love a fabric? Buy it by the metre and get any style custom-made in the print of your choice.", "info": "Leave empty to hide." },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "print",
+      "name": "Print",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Print name", "default": "Bagru" },
+        { "type": "text", "id": "origin", "label": "Small caption", "default": "Rajasthan · natural dyes" },
+        { "type": "image_picker", "id": "image", "label": "Cover image", "info": "Square photo of the fabric works best." },
+        { "type": "text", "id": "image_asset", "label": "Bundled cover file (used when no image is chosen)", "info": "A file in the theme's assets folder, e.g. print-dabu.jpg." },
+        { "type": "color", "id": "color", "label": "Swatch colour (when no image)", "default": "#9C4A2F" },
+        { "type": "collection", "id": "collection", "label": "Link to collection" },
+        { "type": "text", "id": "search_term", "label": "…or search for", "info": "Used when no collection is chosen. Defaults to the print name." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by print",
+      "blocks": [
+        { "type": "print", "settings": { "title": "Ikkat", "origin": "Resist-dyed handloom", "image_asset": "print-ikkat.jpg", "color": "#3A2E3F" } },
+        { "type": "print", "settings": { "title": "Kalamkari", "origin": "Pen-drawn heritage", "image_asset": "print-kalamkari.jpg", "color": "#B08236" } },
+        { "type": "print", "settings": { "title": "Bagru", "origin": "Natural dyes · hand block", "image_asset": "print-bagru.jpg", "color": "#9C4A2F" } },
+        { "type": "print", "settings": { "title": "Dabu", "origin": "Mud-resist · indigo", "image_asset": "print-dabu.jpg", "color": "#2F3E5C" } },
+        { "type": "print", "settings": { "title": "Vanaspati", "origin": "Botanical motifs", "image_asset": "print-vanaspati.jpg", "color": "#6E7B5B" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

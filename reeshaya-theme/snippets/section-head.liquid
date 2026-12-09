@@ -1,0 +1,17 @@
+{%- comment -%}
+  Shared section heading.
+  Params: eyebrow, heading, text, align ('left'|'center'), link_url, link_label
+{%- endcomment -%}
+{%- if eyebrow != blank or heading != blank -%}
+  <div class="sec-head sec-head--{{ align | default: 'center' }}">
+    <div class="sec-head__titles">
+      {%- if eyebrow != blank -%}<p class="eyebrow">{{ eyebrow }}</p>{%- endif -%}
+      {%- if heading != blank -%}<h2 class="h2 sec-head__title">{{ heading }}</h2>{%- endif -%}
+      {%- if align != 'left' -%}{%- render 'motif', type: 'divider' -%}{%- endif -%}
+      {%- if text != blank -%}<div class="sec-head__text">{{ text }}</div>{%- endif -%}
+    </div>
+    {%- if link_url != blank and link_label != blank -%}
+      <a href="{{ link_url }}" class="link-arrow">{{ link_label }} {% render 'icon', icon: 'arrow-right' %}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

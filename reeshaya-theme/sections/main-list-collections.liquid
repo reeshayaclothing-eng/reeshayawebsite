@@ -1,0 +1,41 @@
+<div class="container page-head">
+  <p class="eyebrow">Shop</p>
+  <h1>{{ section.settings.heading }}</h1>
+</div>
+<div class="container" style="padding-bottom: clamp(3rem, 6vw, 5rem);">
+  <div class="grid grid--4">
+    {%- for collection in collections -%}
+      {%- if collection.products_count > 0 -%}
+        <a href="{{ collection.url }}" class="clist__item reveal">
+          <div class="media clist__media shape-{{ section.settings.shape }}">
+            {%- assign img = collection.featured_image -%}
+            {%- if img -%}
+              {{ img | image_url: width: 700 | image_tag: widths: '300,450,600,700', sizes: '(min-width: 1100px) 22vw, (min-width: 750px) 31vw, 47vw', loading: 'lazy' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <span class="clist__title">{{ collection.title }}</span>
+          <span class="clist__cta">{{ collection.products_count }} pieces</span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    {
+      "type": "select", "id": "shape", "label": "Image shape",
+      "options": [
+        { "value": "arch", "label": "Arch" }, { "value": "mehrab", "label": "Mehrab" },
+        { "value": "circle", "label": "Circle" }, { "value": "rounded", "label": "Soft rectangle" }
+      ],
+      "default": "arch"
+    }
+  ]
+}
+{% endschema %}

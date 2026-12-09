@@ -1,0 +1,246 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo = section.settings.logo | default: settings.logo
+-%}
+
+<header class="site-header" data-header>
+  <div class="container header__bar">
+    <div class="header__left">
+      <button type="button" class="icon-btn header__menu-toggle" data-open="MenuDrawer" aria-controls="MenuDrawer" aria-label="Open menu">
+        {%- render 'icon', icon: 'menu' -%}
+      </button>
+      <a href="{{ routes.search_url }}" class="icon-btn" data-open="SearchDrawer" aria-controls="SearchDrawer" aria-label="Search">
+        {%- render 'icon', icon: 'search' -%}
+      </a>
+      {%- if section.settings.show_phone and settings.contact_phone != blank -%}
+        <a href="tel:{{ settings.contact_phone | remove: ' ' }}" class="header__contact desktop-only">
+          {%- render 'icon', icon: 'phone' -%}{{ settings.contact_phone }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if request.page_type == 'index' -%}<h1 class="visually-hidden">{{ shop.name }}</h1>{%- endif -%}
+    <a href="{{ routes.root_url }}" class="logo" aria-label="{{ shop.name }} — home">
+      {%- if logo != blank -%}
+        {{ logo | image_url: width: 520 | image_tag: widths: '160,260,390,520', sizes: '(min-width: 990px) 260px, 130px', alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        {%- render 'brand-mark' -%}
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <span class="logo__tag">{{ section.settings.tagline }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="header__right">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-btn header__account" aria-label="{% if customer %}My account{% else %}Log in{% endif %}">
+          {%- render 'icon', icon: 'account' -%}
+        </a>
+      {%- endif -%}
+      {%- if settings.wishlist_enable -%}
+        <a href="{{ settings.wishlist_url }}" class="icon-btn header__wish" aria-label="Wishlist">
+          {%- render 'icon', icon: 'heart' -%}
+          <span class="bubble" data-wishlist-count hidden>0</span>
+        </a>
+      {%- endif -%}
+      <a
+        href="{{ routes.cart_url }}"
+        class="icon-btn"
+        {% if settings.cart_type == 'drawer' and template.name != 'cart' %}data-open="CartDrawer" aria-controls="CartDrawer"{% endif %}
+        aria-label="Shopping bag"
+      >
+        {%- render 'icon', icon: 'bag' -%}
+        <span class="bubble" data-cart-bubble{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  {%- if menu.links.size > 0 -%}
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list" role="list">
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign has_children = false
+            assign has_grandchildren = false
+            if link.links.size > 0
+              assign has_children = true
+              for child in link.links
+                if child.links.size > 0
+                  assign has_grandchildren = true
+                endif
+              endfor
+            endif
+            assign link_title_lc = link.title | downcase
+            assign highlight_lc = section.settings.highlight_item | downcase
+          -%}
+          <li class="nav__item">
+            <a
+              href="{{ link.url }}"
+              class="nav__link{% if link.active or link.child_active %} is-active{% endif %}{% if highlight_lc != blank and link_title_lc == highlight_lc %} nav__link--highlight{% endif %}"
+              {% if link.current %}aria-current="page"{% endif %}
+            >
+              {{- link.title -}}
+              {%- if has_children -%}{%- render 'icon', icon: 'chevron-down' -%}{%- endif -%}
+            </a>
+            {%- if has_children -%}
+              <div class="drop">
+                <div class="drop__inner">
+                  {%- if has_grandchildren -%}
+                    <div class="drop__cols">
+                      {%- for child in link.links -%}
+                        <div>
+                          <a href="{{ child.url }}" class="drop__title">{{ child.title }}</a>
+                          {%- if child.links.size > 0 -%}
+                            <ul class="drop__list" role="list">
+                              {%- for grand in child.links -%}
+                                <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  {%- else -%}
+                    <div>
+                      <span class="drop__title">{{ link.title }}</span>
+                      <ul class="drop__list" role="list">
+                        {%- for child in link.links -%}
+                          <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                      <a href="{{ link.url }}" class="drop__all">Shop all {{ link.title | downcase }} →</a>
+                    </div>
+                  {%- endif -%}
+                  {%- if section.settings.menu_image != blank -%}
+                    <a href="{{ section.settings.menu_image_link | default: link.url }}" class="drop__promo">
+                      <div class="media">
+                        {{ section.settings.menu_image | image_url: width: 400 | image_tag: widths: '200,300,400', sizes: '200px', loading: 'lazy' }}
+                      </div>
+                      {%- if section.settings.menu_image_caption != blank -%}<p>{{ section.settings.menu_image_caption }}</p>{%- endif -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</header>
+
+{%- comment -%} Mobile menu drawer {%- endcomment -%}
+<div class="drawer drawer--left" id="MenuDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer__overlay" data-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      {%- render 'brand-mark', style: 'font-size: 1.7rem' -%}
+      <button type="button" class="icon-btn" data-close aria-label="Close menu">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="mnav" role="list">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details{% if link.child_active %} open{% endif %}>
+                <summary>{{ link.title }}{% render 'icon', icon: 'plus' %}</summary>
+                <ul class="mnav__sub" role="list">
+                  <li><a href="{{ link.url }}">All {{ link.title | downcase }}</a></li>
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}">{{ child.title }}</a>
+                      {%- if child.links.size > 0 -%}
+                        <ul class="mnav__sub" role="list">
+                          {%- for grand in child.links -%}
+                            <li><a href="{{ grand.url }}">{{ grand.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="mnav__extra">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}">{% render 'icon', icon: 'account' %}{% if customer %}My account{% else %}Log in / Register{% endif %}</a>
+        {%- endif -%}
+        {%- if settings.wishlist_enable -%}
+          <a href="{{ settings.wishlist_url }}">{% render 'icon', icon: 'heart' %}Wishlist</a>
+        {%- endif -%}
+        {%- if section.settings.track_link != blank -%}
+          <a href="{{ section.settings.track_link }}">{% render 'icon', icon: 'package' %}Track your order</a>
+        {%- endif -%}
+        {%- if settings.contact_whatsapp != blank -%}
+          <a href="https://wa.me/{{ settings.contact_whatsapp }}" target="_blank" rel="noopener">{% render 'icon', icon: 'whatsapp' %}Chat on WhatsApp</a>
+        {%- endif -%}
+        {%- if settings.contact_email != blank -%}
+          <a href="mailto:{{ settings.contact_email }}">{% render 'icon', icon: 'mail' %}{{ settings.contact_email }}</a>
+        {%- endif -%}
+        {%- render 'social-links' -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- comment -%} Search drawer {%- endcomment -%}
+<div class="drawer drawer--top" id="SearchDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="drawer__overlay" data-close></div>
+  <div class="drawer__panel">
+    <div class="container search-panel">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-panel__form">
+        {%- render 'icon', icon: 'search' -%}
+        <input
+          class="search-panel__input"
+          type="search"
+          name="q"
+          placeholder="Search kurtas, dresses, co-ords…"
+          autocomplete="off"
+          aria-label="Search"
+          data-predictive-input
+          data-autofocus
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="button" class="icon-btn" data-close aria-label="Close search">{% render 'icon', icon: 'close' %}</button>
+      </form>
+      {%- assign search_menu = section.settings.search_menu -%}
+      {%- if search_menu.links.size > 0 -%}
+        <div class="search-panel__suggest">
+          <span class="caps muted">Popular:</span>
+          {%- for link in search_menu.links -%}
+            <a href="{{ link.url }}" class="chip">{{ link.title }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="predictive" data-predictive-results hidden></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-wrap",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo override", "info": "Optional — defaults to the logo in Theme settings." },
+    { "type": "text", "id": "tagline", "label": "Tagline under logo (desktop)", "default": "Hand block printed · Made in India" },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu", "info": "Nested menu items become dropdowns." },
+    { "type": "text", "id": "highlight_item", "label": "Highlight menu item", "info": "Enter a menu item title (e.g. \"Sale\") to colour it terracotta." },
+    { "type": "checkbox", "id": "show_phone", "label": "Show phone number (desktop)", "default": false },
+    { "type": "header", "content": "Dropdown image" },
+    { "type": "image_picker", "id": "menu_image", "label": "Image" },
+    { "type": "text", "id": "menu_image_caption", "label": "Caption", "default": "New: the summer edit" },
+    { "type": "url", "id": "menu_image_link", "label": "Link" },
+    { "type": "header", "content": "Search & mobile menu" },
+    { "type": "link_list", "id": "search_menu", "label": "Popular searches menu", "info": "Shown as chips under the search bar." },
+    { "type": "url", "id": "track_link", "label": "Track order link" }
+  ]
+}
+{% endschema %}

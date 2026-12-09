@@ -1,0 +1,50 @@
+{%- comment -%} Params: form, address, prefix {%- endcomment -%}
+{%- if form.errors -%}<div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<div class="form-grid form-grid--2">
+  <div class="field">
+    <label for="AddressFirst-{{ prefix }}">First name</label>
+    <input id="AddressFirst-{{ prefix }}" class="input" type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+  </div>
+  <div class="field">
+    <label for="AddressLast-{{ prefix }}">Last name</label>
+    <input id="AddressLast-{{ prefix }}" class="input" type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+  </div>
+</div>
+<div class="field">
+  <label for="AddressAddress1-{{ prefix }}">Address</label>
+  <input id="AddressAddress1-{{ prefix }}" class="input" type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+</div>
+<div class="field">
+  <label for="AddressAddress2-{{ prefix }}">Apartment, landmark (optional)</label>
+  <input id="AddressAddress2-{{ prefix }}" class="input" type="text" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+</div>
+<div class="form-grid form-grid--2">
+  <div class="field">
+    <label for="AddressCity-{{ prefix }}">City</label>
+    <input id="AddressCity-{{ prefix }}" class="input" type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+  </div>
+  <div class="field">
+    <label for="AddressZip-{{ prefix }}">PIN code</label>
+    <input id="AddressZip-{{ prefix }}" class="input" type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code" inputmode="numeric">
+  </div>
+</div>
+<div class="form-grid form-grid--2">
+  <div class="field">
+    <label for="AddressCountry-{{ prefix }}">Country</label>
+    <select id="AddressCountry-{{ prefix }}" class="select" name="address[country]" data-address-country="{{ prefix }}" data-default="{{ form.country | default: 'India' }}" autocomplete="country">
+      {{ all_country_option_tags }}
+    </select>
+  </div>
+  <div class="field" id="AddressProvinceWrap-{{ prefix }}">
+    <label for="AddressProvince-{{ prefix }}">State</label>
+    <select id="AddressProvince-{{ prefix }}" class="select" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select>
+  </div>
+</div>
+<div class="field">
+  <label for="AddressPhone-{{ prefix }}">Phone</label>
+  <input id="AddressPhone-{{ prefix }}" class="input" type="tel" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+</div>
+<label class="checkbox" style="margin-bottom: 1.2rem;">
+  <input type="checkbox" name="address[default]" value="1"{% if address == customer.default_address %} checked{% endif %}>
+  Set as default address
+</label>

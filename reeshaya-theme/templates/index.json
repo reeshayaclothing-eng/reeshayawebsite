@@ -1,0 +1,388 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "shape": "arch",
+            "eyebrow": "Hand block printed by artisans",
+            "heading": "Slow prints for <em>sunlit</em> days",
+            "text": "<p>Breathable cotton kurtas, dresses and co-ords — stamped by hand, cut for everyday ease. Designed for every woman.</p>",
+            "button_label": "Shop New Arrivals",
+            "button_link": "/collections/trending-now",
+            "button2_label": "Explore kurtas",
+            "button2_link": "/collections/kurtis",
+            "align": "left",
+            "overlay": 50
+          }
+        },
+        "sale": {
+          "type": "sale",
+          "settings": {
+            "kicker": "Your dream wardrobe, now on sale!",
+            "heading": "Flat <em>10%</em> off",
+            "text": "On your first order. Timeless elegance, unmissable prices.",
+            "code": "FIRST10",
+            "button_label": "Explore collection",
+            "button_link": "/collections/sale"
+          }
+        },
+        "story": {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Our story",
+            "heading": "From a carved block to your <em>wardrobe</em>",
+            "button_label": "Read our story",
+            "button_link": "/pages/about-us"
+          }
+        }
+      },
+      "block_order": [
+        "slide-1",
+        "sale",
+        "story"
+      ],
+      "settings": {
+        "layout": "split",
+        "media_position": "right",
+        "badge_text": "Hand block printed • Pure cotton • Made in India • ",
+        "color_scheme": "ivory",
+        "autoplay": true,
+        "speed": 2
+      }
+    },
+    "promises": {
+      "type": "usp-bar",
+      "blocks": {
+        "p1": {
+          "type": "item",
+          "settings": {
+            "icon": "block",
+            "title": "Hand block printed",
+            "text": "By artisans in Rajasthan"
+          }
+        },
+        "p2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Pure, breathable cotton",
+            "text": "Made for Indian summers"
+          }
+        },
+        "p3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Ships in 24–48 hours",
+            "text": "Free above ₹2,999"
+          }
+        },
+        "p4": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy size exchange",
+            "text": "Request within 48 hours"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "color_scheme": "sand",
+        "margin_top": 56,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "collection": "kurtis",
+            "title": "Kurtas",
+            "badge": "Signature",
+            "image_asset": "category-kurtas.jpg"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "collection": "dresses",
+            "title": "Dresses",
+            "image_asset": "category-dresses.jpg"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "collection": "co-ord-sets",
+            "title": "Co-ord sets",
+            "image_asset": "category-co-ords.jpg"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "collection": "tops",
+            "title": "Tops & shirts",
+            "image_asset": "category-tops.jpg"
+          }
+        },
+        "c5": {
+          "type": "collection",
+          "settings": {
+            "collection": "minis",
+            "title": "Mini dresses",
+            "image_asset": "category-minis.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "A collection for <em>every chapter</em>",
+        "shape": "arch",
+        "color_scheme": "ivory",
+        "padding_top": 88,
+        "padding_bottom": 24
+      }
+    },
+    "craft": {
+      "type": "image-with-text",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Carved",
+            "text": "Motifs hand-carved into seasoned wooden blocks."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Stamped",
+            "text": "Pressed onto cotton, one impression at a time."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Sun-dried",
+            "text": "Colours set slowly under the Rajasthan sun."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Stitched",
+            "text": "Cut into easy, everyday silhouettes."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "shape": "mehrab",
+        "media_position": "left",
+        "show_motif": true,
+        "eyebrow": "The craft",
+        "heading": "Every print, <em>pressed by hand</em>",
+        "text": "<p>Discover the beauty of traditional Indian craftsmanship with our Handblock Dabu Print collection. Rooted in the rich textile heritage of Rajasthan, Dabu printing is an age-old art created using hand-carved wooden blocks and a unique mud-resist technique.</p><p>Every print reflects the dedication and creativity of skilled artisans, featuring beautiful patterns inspired by nature and tradition. With its earthy charm, intricate detailing and timeless appeal, Dabu print brings together heritage and contemporary elegance.</p><p><em>A beautiful blend of tradition, art and everyday elegance.</em></p>",
+        "button_label": "Our story",
+        "button_link": "/pages/about-us",
+        "button_style": "outline",
+        "pattern": true,
+        "color_scheme": "sand",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "image_asset": "craft-kurta.jpg",
+        "image_alt": "Smiling woman in a white sleeveless kurta hand block printed with indigo motifs",
+        "image_focus": 50,
+        "image_2_asset": "craft-block.jpg",
+        "image_2_alt": "Artisan pressing a carved wooden block onto cotton fabric",
+        "frame": true,
+        "frame_color": "#3E2519",
+        "frame_width": 12
+      }
+    },
+    "statement": {
+      "type": "rich-text",
+      "settings": {
+        "show_motif": true,
+        "eyebrow": "Designed for every woman",
+        "heading": "Clothes that feel like <em>home</em> — soft, unhurried, and made by hand.",
+        "button_label": "Shop all",
+        "button_link": "/collections/all",
+        "align": "center",
+        "pattern": false,
+        "color_scheme": "olive",
+        "padding_top": 104,
+        "padding_bottom": 72
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the <em>Reeshaya</em> circle",
+        "text": "<p>Be first to see new prints and restocks — plus 10% off your first order with code <strong>FIRST10</strong>.</p>",
+        "pattern": true,
+        "color_scheme": "ivory",
+        "padding_top": 96,
+        "padding_bottom": 80
+      }
+    },
+    "prints": {
+      "type": "print-swatches",
+      "blocks": {
+        "p1": {
+          "type": "print",
+          "settings": {
+            "title": "Ikkat",
+            "origin": "Resist-dyed handloom",
+            "image_asset": "print-ikkat.jpg",
+            "color": "#3A2E3F",
+            "search_term": "ikkat",
+            "collection": "ikkat"
+          }
+        },
+        "p2": {
+          "type": "print",
+          "settings": {
+            "title": "Kalamkari",
+            "origin": "Pen-drawn heritage",
+            "image_asset": "print-kalamkari.jpg",
+            "color": "#B08236",
+            "search_term": "kalamkari",
+            "collection": "kalamkari"
+          }
+        },
+        "p3": {
+          "type": "print",
+          "settings": {
+            "title": "Bagru",
+            "origin": "Natural dyes · hand block",
+            "image_asset": "print-bagru.jpg",
+            "color": "#9C4A2F",
+            "search_term": "bagru",
+            "collection": "bagru"
+          }
+        },
+        "p4": {
+          "type": "print",
+          "settings": {
+            "title": "Dabu",
+            "origin": "Mud-resist · indigo",
+            "image_asset": "print-dabu.jpg",
+            "color": "#2F3E5C",
+            "search_term": "dabu",
+            "collection": "dabu"
+          }
+        },
+        "p5": {
+          "type": "print",
+          "settings": {
+            "title": "Vanaspati",
+            "origin": "Botanical motifs",
+            "image_asset": "print-vanaspati.jpg",
+            "color": "#6E7B5B",
+            "search_term": "vansapti",
+            "collection": "vanaspati"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "settings": {
+        "eyebrow": "Rooted in craft",
+        "heading": "Shop by <em>print</em>",
+        "text": "Every technique carries a story — find the one that speaks to you.",
+        "custom_note": "Love a fabric? Buy it by the metre and get any style custom-made in the print of your choice.",
+        "color_scheme": "ivory",
+        "padding_top": 24,
+        "padding_bottom": 32
+      }
+    },
+    "ribbon": {
+      "type": "ticker",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "Hand block printed"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "text": "Pure breathable cotton"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "Made with artisans in Jaipur"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "Ships in 24–48 hours"
+          }
+        },
+        "t5": {
+          "type": "item",
+          "settings": {
+            "text": "Designed for every woman"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "settings": {
+        "color_scheme": "blush",
+        "speed": 45,
+        "size": "large"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ribbon",
+    "categories",
+    "prints",
+    "craft",
+    "statement",
+    "promises",
+    "newsletter"
+  ]
+}

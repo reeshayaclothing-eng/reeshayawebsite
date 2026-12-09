@@ -1,0 +1,48 @@
+{%- liquid
+  assign rec_url = routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=' | append: section.settings.limit | append: '&intent=related'
+-%}
+<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container" data-carousel>
+    <div class="sec-head sec-head--left">
+      <div class="sec-head__titles">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="h2 sec-head__title">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="carousel__arrows">
+        <button type="button" class="carousel__arrow" data-carousel-prev aria-label="Previous">{% render 'icon', icon: 'chevron-left' %}</button>
+        <button type="button" class="carousel__arrow" data-carousel-next aria-label="Next">{% render 'icon', icon: 'chevron-right' %}</button>
+      </div>
+    </div>
+    <div class="carousel">
+      <div class="carousel__track" data-carousel-track data-recommendations data-url="{{ rec_url }}">
+        {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+          {%- for product in recommendations.products -%}
+            {%- render 'product-card', product: product -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "paragraph", "content": "Recommendations are generated automatically by Shopify from order history and product data. Add complementary products with the Search & Discovery app to fine-tune them." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Complete the look" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "You may also <em>love</em>" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 2, "max": 10, "step": 1, "default": 8 },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 }
+  ]
+}
+{% endschema %}

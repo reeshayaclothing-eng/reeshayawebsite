@@ -1,0 +1,27 @@
+<div class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: 0px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container page-head">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1>{{ page.title }}</h1>
+    {%- render 'motif', type: 'divider' -%}
+  </div>
+  <div class="container container--narrow">
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page content",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 }
+  ]
+}
+{% endschema %}

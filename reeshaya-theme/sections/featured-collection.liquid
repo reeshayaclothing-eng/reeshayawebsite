@@ -1,0 +1,156 @@
+{%- liquid
+  assign c = section.settings.collection
+  assign is_carousel = false
+  if section.settings.layout == 'carousel'
+    assign is_carousel = true
+  endif
+  assign link_url = blank
+  if section.settings.show_view_all and c != blank
+    assign link_url = c.url
+  endif
+-%}
+<section{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %} class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  {%- if section.settings.layout == 'editorial' -%}
+    <div class="container">
+      <div class="editorial{% if section.settings.feature_position == 'right' %} editorial--flip{% endif %}">
+        <div class="editorial__feature reveal">
+          <div class="media editorial__media shape-{{ section.settings.feature_shape }}">
+            {%- assign feature_img = section.settings.feature_image | default: c.featured_image -%}
+            {%- if feature_img != blank -%}
+              {{ feature_img | image_url: width: 1200 | image_tag: widths: '400,600,800,1000,1200', sizes: '(min-width: 990px) 40vw, 92vw', loading: 'lazy' }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+          <div class="editorial__copy">
+            {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+            <h2 class="h2">{{ section.settings.heading }}</h2>
+            {%- if section.settings.feature_text != blank -%}<div class="editorial__text rte">{{ section.settings.feature_text }}</div>{%- endif -%}
+            <a href="{{ c.url | default: routes.all_products_collection_url }}" class="btn">{{ section.settings.feature_button | default: 'Shop the edit' }}</a>
+          </div>
+        </div>
+        <div class="grid editorial__grid reveal">
+          {%- if c != blank and c.products_count > 0 -%}
+            {%- for product in c.products limit: 4 -%}
+              {%- render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 47vw' -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}{%- render 'product-card', product: blank, index: i -%}{%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+  <div class="container"{% if is_carousel %} data-carousel{% endif %}>
+    {%- if section.settings.heading_align == 'left' -%}
+      <div class="sec-head sec-head--left">
+        <div class="sec-head__titles">
+          {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+          <h2 class="h2 sec-head__title">{{ section.settings.heading }}</h2>
+        </div>
+        <div class="sec-head__aside">
+          {%- if link_url != blank -%}<a href="{{ link_url }}" class="link-arrow">View all {% render 'icon', icon: 'arrow-right' %}</a>{%- endif -%}
+          {%- if is_carousel -%}
+            <div class="carousel__arrows">
+              <button type="button" class="carousel__arrow" data-carousel-prev aria-label="Previous">{% render 'icon', icon: 'chevron-left' %}</button>
+              <button type="button" class="carousel__arrow" data-carousel-next aria-label="Next">{% render 'icon', icon: 'chevron-right' %}</button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      {%- render 'section-head',
+        eyebrow: section.settings.eyebrow,
+        heading: section.settings.heading,
+        align: 'center',
+        link_url: link_url,
+        link_label: 'View all'
+      -%}
+    {%- endif -%}
+
+    {%- if is_carousel -%}
+      <div class="carousel reveal">
+        <div class="carousel__track" data-carousel-track>
+    {%- else -%}
+      <div class="grid grid--4 reveal">
+    {%- endif -%}
+
+      {%- if c != blank and c.products_count > 0 -%}
+        {%- for product in c.products limit: section.settings.limit -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          {%- render 'product-card', product: blank, index: i, ph_label: section.settings.empty_label -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+    {%- if is_carousel -%}
+        </div>
+      </div>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Loved right now" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Trending <em>now</em>" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 16, "step": 1, "default": 8 },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [
+        { "value": "carousel", "label": "Swipe carousel" },
+        { "value": "grid", "label": "Grid" },
+        { "value": "editorial", "label": "Editorial: feature image + 4 products" }
+      ],
+      "default": "carousel"
+    },
+    { "type": "header", "content": "Editorial layout" },
+    { "type": "image_picker", "id": "feature_image", "label": "Feature image", "info": "Defaults to the collection image." },
+    {
+      "type": "select", "id": "feature_shape", "label": "Feature image shape",
+      "options": [
+        { "value": "arch", "label": "Arch" }, { "value": "mehrab", "label": "Mehrab" }, { "value": "rounded", "label": "Soft rectangle" }
+      ],
+      "default": "arch"
+    },
+    {
+      "type": "select", "id": "feature_position", "label": "Feature position (desktop)",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }],
+      "default": "left"
+    },
+    { "type": "richtext", "id": "feature_text", "label": "Feature text", "default": "<p>Easy silhouettes in breathable cotton, made for long, sunlit days.</p>" },
+    { "type": "text", "id": "feature_button", "label": "Feature button", "default": "Shop the edit" },
+    { "type": "header", "content": "Style" },
+    {
+      "type": "select", "id": "heading_align", "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left with arrows" },
+        { "value": "center", "label": "Centered" }
+      ],
+      "default": "left"
+    },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show \"View all\" link", "default": true },
+    { "type": "text", "id": "empty_label", "label": "Label on empty cards", "info": "Shown on placeholder cards while the collection has no products, e.g. Coming soon. Leave empty for the standard placeholders." },
+    { "type": "text", "id": "anchor", "label": "Anchor name", "info": "Optional. Lets links jump here, e.g. fabrics → link to #fabrics." },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

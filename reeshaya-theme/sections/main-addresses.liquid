@@ -1,0 +1,58 @@
+<div class="container account">
+  <div class="account__head">
+    <div>
+      <p class="crumbs"><a href="{{ routes.account_url }}">My account</a><span aria-hidden="true">/</span><span>Addresses</span></p>
+      <h1 class="h1" style="margin: 0;">Your addresses</h1>
+    </div>
+  </div>
+
+  {%- paginate customer.addresses by 10 -%}
+    <div class="address-list">
+      {%- for address in customer.addresses -%}
+        <div class="address-card">
+          {%- if address == customer.default_address -%}<p class="eyebrow" style="margin-bottom: .6rem;">Default</p>{%- endif -%}
+          <address class="address">{{ address | format_address }}</address>
+          <div class="address-card__actions">
+            <details>
+              <summary>Edit</summary>
+              <div class="address-form">
+                {%- form 'customer_address', address -%}
+                  {%- render 'address-fields', form: form, address: address, prefix: address.id -%}
+                  <button type="submit" class="btn btn--sm">Save address</button>
+                {%- endform -%}
+              </div>
+            </details>
+            <form method="post" action="{{ address.url }}" onsubmit="return confirm('Delete this address?');">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+
+  <div class="panel" style="margin-top: 2.5rem; max-width: 640px;">
+    <h2 class="h3">Add a new address</h2>
+    {%- form 'customer_address', customer.new_address -%}
+      {%- render 'address-fields', form: form, address: customer.new_address, prefix: 'new' -%}
+      <button type="submit" class="btn">Add address</button>
+    {%- endform -%}
+  </div>
+</div>
+
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!window.Shopify || !Shopify.CountryProvinceSelector) return;
+    document.querySelectorAll('[data-address-country]').forEach(function (select) {
+      var prefix = select.dataset.addressCountry;
+      new Shopify.CountryProvinceSelector('AddressCountry-' + prefix, 'AddressProvince-' + prefix, { hideElement: 'AddressProvinceWrap-' + prefix });
+    });
+  });
+</script>
+
+{% schema %}
+{ "name": "Addresses", "settings": [] }
+{% endschema %}

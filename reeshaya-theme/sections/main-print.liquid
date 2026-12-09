@@ -1,0 +1,260 @@
+{%- comment -%}
+  Print page (template collection.print): one collection per print, e.g. "Dabu".
+  Top: print intro with its cover photo and fabric price.
+  Below: one grid with everything in this print, with tabs (All · Fabric · Kurtas · Tops · Dresses…).
+  Fabric = product type or tag contains "Fabric"; until there are any, sample fabric cards
+  are drawn from the matching print block.
+  Each block describes one print; it is picked when its "Match" text is found in the
+  collection handle or title (so "dabu" matches /collections/dabu and "Dabu print").
+{%- endcomment -%}
+{%- liquid
+  assign key = collection.handle | downcase
+  assign ttl = collection.title | downcase
+  assign info = nil
+  for b in section.blocks
+    assign words = b.settings.match | downcase | split: ','
+    for w in words
+      assign m = w | strip
+      if m == blank
+        continue
+      endif
+      if key contains m or ttl contains m
+        assign info = b
+        break
+      endif
+    endfor
+    if info
+      break
+    endif
+  endfor
+
+  assign print_name = collection.title
+  if info and info.settings.title != blank
+    assign print_name = info.settings.title
+  endif
+  assign unit = section.settings.unit
+-%}
+
+<div class="print-hero scheme-{{ section.settings.color_scheme }}">
+  <div class="container print-hero__inner">
+    <div class="print-hero__disc">
+      {%- if collection.image -%}
+        {{ collection.image | image_url: width: 900 | image_tag: widths: '400,600,900', sizes: '(min-width: 990px) 30vw, 70vw', loading: 'eager', alt: print_name }}
+      {%- elsif info and info.settings.cover != blank -%}
+        <img src="{{ info.settings.cover | asset_url }}" alt="{{ print_name | escape }} fabrics" width="600" height="600" loading="eager">
+      {%- else -%}
+        <span class="print__pattern" aria-hidden="true"></span>
+      {%- endif -%}
+    </div>
+    <div class="print-hero__copy">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
+        <a href="{{ routes.root_url }}#prints">Shop by print</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{{ print_name }}</span>
+      </nav>
+      {%- if info and info.settings.origin != blank -%}<p class="eyebrow">{{ info.settings.origin }}</p>{%- endif -%}
+      <h1>{{ print_name }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="print-hero__text rte">{{ collection.description }}</div>
+      {%- elsif info and info.settings.text != blank -%}
+        <div class="print-hero__text rte">{{ info.settings.text }}</div>
+      {%- endif -%}
+      {%- if info and info.settings.price != blank -%}
+        <p class="print-hero__price">Fabric <strong>{{ info.settings.price }}</strong> <span>{{ unit }}</span></p>
+      {%- endif -%}
+      <div class="print-hero__actions">
+        <a href="#shop" class="btn">{{ section.settings.shop_button | replace: '[print]', print_name }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- paginate collection.products by 100 -%}
+  {%- liquid
+    assign fabric_html = ''
+    assign wear_html = ''
+    assign fabric_count = 0
+    assign wear_count = 0
+    assign kinds = ''
+    for product in collection.products
+      assign t = product.type | downcase
+      assign tg = product.tags | join: ',' | downcase
+      if t contains 'fabric' or tg contains 'fabric'
+        assign fabric_count = fabric_count | plus: 1
+        capture card
+          echo '<div class="print-wear__item" data-kind="fabric">'
+          render 'product-card', product: product
+          echo '</div>'
+        endcapture
+        assign fabric_html = fabric_html | append: card
+        continue
+      endif
+
+      assign hay = t | append: ' ' | append: product.title | downcase
+      if hay contains 'kurt' or hay contains 'tunic' or hay contains 'anarkali'
+        assign kind = 'Kurtas'
+      elsif hay contains 'dress'
+        assign kind = 'Dresses'
+      elsif hay contains 'blouse'
+        assign kind = 'Blouses'
+      elsif hay contains 'co-ord' or hay contains 'coord'
+        assign kind = 'Co-ord sets'
+      elsif hay contains 'top' or hay contains 'shirt' or hay contains 'shrug'
+        assign kind = 'Tops'
+      elsif hay contains 'skirt' or hay contains 'palazzo' or hay contains 'pant'
+        assign kind = 'Bottoms'
+      else
+        assign kind = 'More'
+      endif
+      assign kind_key = kind | handleize
+      unless kinds contains kind
+        assign kinds = kinds | append: kind | append: '|'
+      endunless
+      assign wear_count = wear_count | plus: 1
+      capture card
+        echo '<div class="print-wear__item" data-kind="' | append: kind_key | append: '">'
+        render 'product-card', product: product
+        echo '</div>'
+      endcapture
+      assign wear_html = wear_html | append: card
+    endfor
+
+    comment
+      No fabric products yet: show sample fabric cards from the matching print block
+    endcomment
+    if fabric_count == 0 and section.settings.show_demo and info and info.settings.demo_images != blank
+      assign demo_list = info.settings.demo_images | remove: ' ' | split: ','
+      for img in demo_list
+        if img == blank
+          continue
+        endif
+        assign fabric_count = fabric_count | plus: 1
+        assign img_url = img | asset_url
+        assign img_alt = print_name | escape
+        capture card
+          echo '<div class="print-wear__item" data-kind="fabric"><div class="card card--demo"><div class="card__media">'
+          echo '<img src="' | append: img_url | append: '" alt="' | append: img_alt | append: ' fabric, sample ' | append: forloop.index | append: '" width="600" height="750" loading="lazy">'
+          echo '<div class="card__badges"><span class="badge">' | append: section.settings.demo_badge | append: '</span></div></div>'
+          echo '<div class="card__info"><span class="card__title">' | append: print_name | append: ' fabric · No. ' | append: forloop.index | append: '</span>'
+          if info.settings.price != blank
+            echo '<div class="price"><span class="price__now">' | append: info.settings.price | append: '</span><span class="price__from">' | append: unit | append: '</span></div>'
+          endif
+          echo '</div></div></div>'
+        endcapture
+        assign fabric_html = fabric_html | append: card
+      endfor
+    endif
+    assign total = fabric_count | plus: wear_count
+
+    assign kind_order = 'Kurtas|Tops|Dresses|Blouses|Co-ord sets|Bottoms|More' | split: '|'
+    assign kind_csv = ''
+    for k in kind_order
+      if kinds contains k
+        assign kind_csv = kind_csv | append: k | append: '|'
+      endif
+    endfor
+    assign kind_list = kind_csv | split: '|'
+  -%}
+
+  <section id="shop" class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: 48px; --pad-bottom: 88px;">
+    <div class="container">
+      {%- capture shop_heading -%}{{ section.settings.shop_heading }} <em>{{ print_name }}</em>{%- endcapture -%}
+      {%- render 'section-head', eyebrow: section.settings.shop_eyebrow, heading: shop_heading, text: section.settings.shop_text, align: 'center' -%}
+      {%- if total > 0 -%}
+        <div class="coll-chips print-wear__tabs" role="group" aria-label="Filter by type">
+          <button type="button" class="chip is-active" data-kind="all" aria-pressed="true">All <span>{{ total }}</span></button>
+          {%- if fabric_count > 0 -%}
+            <button type="button" class="chip" data-kind="fabric" aria-pressed="false">{{ section.settings.fabric_tab }}</button>
+          {%- endif -%}
+          {%- for k in kind_list -%}
+            <button type="button" class="chip" data-kind="{{ k | handleize }}" aria-pressed="false">{{ k }}</button>
+          {%- endfor -%}
+        </div>
+        <div class="grid grid--4 print-wear reveal" data-print-wear>
+          {{ fabric_html }}{{ wear_html }}
+        </div>
+      {%- else -%}
+        <div class="grid grid--4 reveal">
+          {%- for i in (1..4) -%}{%- render 'product-card', product: blank, index: i, ph_label: section.settings.empty_label -%}{%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if wear_count == 0 and section.settings.wear_empty != blank -%}
+        <p class="print-wear__note">{{ section.settings.wear_empty | replace: '[print]', print_name }}</p>
+      {%- endif -%}
+      {%- if section.settings.custom_note != blank -%}
+        <p class="prints__custom print-page__custom">{{ section.settings.custom_note }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+<script>
+  (function () {
+    document.querySelectorAll('.print-wear__tabs').forEach(function (tabs) {
+      if (tabs.dataset.bound) return;
+      tabs.dataset.bound = '1';
+      var grid = tabs.parentNode.querySelector('[data-print-wear]');
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-kind]');
+        if (!btn) return;
+        var k = btn.getAttribute('data-kind');
+        tabs.querySelectorAll('button').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        grid.querySelectorAll('.print-wear__item').forEach(function (it) {
+          it.hidden = k !== 'all' && it.getAttribute('data-kind') !== k;
+        });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Print page",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Assign this template (collection.print) to each print collection in Shopify Admin → Collections → Theme template. Fabric products are those with product type or tag \"Fabric\"; everything else shows under \"Wear it in…\"."
+    },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme (intro and fabrics)",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "text", "id": "unit", "label": "Price unit", "default": "/ metre" },
+    { "type": "text", "id": "shop_button", "label": "Intro button", "default": "Shop [print]", "info": "[print] is replaced by the print name." },
+    { "type": "header", "content": "Products" },
+    { "type": "text", "id": "shop_eyebrow", "label": "Eyebrow", "default": "Fabric & ready to wear" },
+    { "type": "text", "id": "shop_heading", "label": "Heading (print name is added after it)", "default": "Shop" },
+    { "type": "text", "id": "shop_text", "label": "Text", "default": "Fabric by the metre, and kurtas, tops and dresses in the same print." },
+    { "type": "text", "id": "fabric_tab", "label": "Fabric tab label", "default": "Fabric" },
+    { "type": "checkbox", "id": "show_demo", "label": "Show sample fabric cards until fabric products are added", "default": true },
+    { "type": "text", "id": "demo_badge", "label": "Sample card badge", "default": "Coming soon" },
+    { "type": "text", "id": "empty_label", "label": "Empty box text (no products, no samples)", "default": "Coming soon" },
+    { "type": "text", "id": "wear_empty", "label": "Note when there are no clothes yet", "default": "Kurtas, tops and dresses in [print] are being stitched. Until then, pick the fabric and we'll make your style." },
+    { "type": "text", "id": "custom_note", "label": "Customise line", "default": "Pick a fabric and we'll stitch any style for you, custom-made in this print.", "info": "Leave empty to hide." }
+  ],
+  "blocks": [
+    {
+      "type": "print",
+      "name": "Print",
+      "settings": [
+        { "type": "text", "id": "match", "label": "Match", "info": "Word(s) found in the collection's handle or title, comma separated, e.g. vanaspati, vansapti." },
+        { "type": "text", "id": "title", "label": "Display name", "info": "Defaults to the collection title." },
+        { "type": "text", "id": "origin", "label": "Caption", "info": "e.g. Mud-resist · indigo" },
+        { "type": "richtext", "id": "text", "label": "Intro text", "info": "Used when the collection has no description." },
+        { "type": "text", "id": "price", "label": "Fabric price", "info": "e.g. ₹299 (the unit is set in the section)." },
+        { "type": "text", "id": "cover", "label": "Bundled cover photo", "info": "Theme asset file name. A collection image, if set, is used instead." },
+        { "type": "text", "id": "demo_images", "label": "Sample fabric photos", "info": "Theme asset file names, comma separated. Shown until real fabric products exist." }
+      ]
+    }
+  ]
+}
+{% endschema %}

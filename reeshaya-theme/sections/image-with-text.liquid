@@ -1,0 +1,174 @@
+{%- liquid
+  assign has_second = false
+  if section.settings.image_2 != blank or section.settings.image_2_asset != blank
+    assign has_second = true
+  endif
+  assign use_main_asset = false
+  if section.settings.image_asset != blank
+    assign use_main_asset = true
+  endif
+  assign use_second_asset = false
+  if section.settings.image_2_asset != blank
+    assign use_second_asset = true
+  endif
+-%}
+<section class="section scheme-{{ section.settings.color_scheme }}{% if section.settings.pattern %} pattern-bg{% endif %}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="iwt{% if section.settings.media_position == 'right' %} iwt--media-right{% endif %}">
+      <div
+        class="iwt__visual reveal{% unless has_second %} iwt__visual--single{% endunless %}{% if section.settings.frame %} iwt__visual--framed{% endif %}"
+        style="--frame-color: {{ section.settings.frame_color | default: '#3E2519' }}; --frame-w: {{ section.settings.frame_width }}px; --focus-y: {{ section.settings.image_focus }}%;"
+      >
+        <div class="iwt__frame shape-{{ section.settings.shape }}">
+          {%- if section.settings.visual == 'collage' -%}
+            {%- comment -%} Six photos set like window panes inside the arch: tall centre pane under the crown, two stacked panes each side, short pane below the centre {%- endcomment -%}
+            {%- assign c_assets = section.settings.collage_assets | remove: ' ' | split: ',' -%}
+            {%- assign c_alts = section.settings.collage_alts | split: '|' -%}
+            <div class="media iwt__collage shape-{{ section.settings.shape }}">
+              {%- for n in (1..6) -%}
+                {%- assign c_key = 'collage_' | append: n -%}
+                {%- assign c_pic = section.settings[c_key] -%}
+                {%- assign c_file = c_assets[forloop.index0] -%}
+                {%- assign c_alt = c_alts[forloop.index0] | strip -%}
+                {%- if c_pic != blank or c_file != blank -%}
+                  <div class="iwt__pane iwt__pane--{{ n }}">
+                    {%- if c_pic != blank -%}
+                      {{ c_pic | image_url: width: 800 | image_tag: widths: '300,450,600,800', sizes: '(min-width: 990px) 18vw, 36vw', loading: 'lazy', alt: c_alt }}
+                    {%- else -%}
+                      <img src="{{ c_file | asset_url }}" alt="{{ c_alt | escape }}" width="825" height="1100" loading="lazy">
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+          <div class="media shape-{{ section.settings.shape }}">
+            {%- render 'hero-img', image: section.settings.image, asset: section.settings.image_asset, w: 900, h: 1397, alt: section.settings.image_alt, sizes: '(min-width: 990px) 45vw, 92vw', loading: 'lazy', show: use_main_asset -%}
+          </div>
+          {%- endif -%}
+        </div>
+        {%- if has_second -%}
+          <div class="iwt__second">
+            <div class="media">
+              {%- render 'hero-img', image: section.settings.image_2, asset: section.settings.image_2_asset, w: 640, h: 640, alt: section.settings.image_2_alt, sizes: '(min-width: 990px) 20vw, 40vw', loading: 'lazy', show: use_second_asset -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.show_motif -%}{%- render 'motif', type: 'rosette' -%}{%- endif -%}
+      </div>
+
+      <div class="iwt__content reveal">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h2">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="iwt__text rte">{{ section.settings.text }}</div>{%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ol class="steps" role="list">
+            {%- for block in section.blocks -%}
+              <li class="step" {{ block.shopify_attributes }}>
+                <span class="step__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                <div>
+                  <p class="step__title">{{ block.settings.title }}</p>
+                  <p class="step__text">{{ block.settings.text }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn{% if section.settings.button_style == 'outline' %} btn--outline{% endif %}">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Bundled photo file (used when no image is chosen)", "info": "A file in the theme's assets folder, e.g. craft-kurta.jpg." },
+    { "type": "text", "id": "image_alt", "label": "Main image description (alt text)" },
+    { "type": "range", "id": "image_focus", "label": "Main image vertical focus", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50, "info": "Lower keeps the top of the photo (faces) inside the frame." },
+    { "type": "image_picker", "id": "image_2", "label": "Small overlapping image", "info": "Optional detail shot, e.g. a printing block." },
+    { "type": "text", "id": "image_2_asset", "label": "Bundled small photo file (used when no image is chosen)", "info": "e.g. craft-block.jpg" },
+    { "type": "text", "id": "image_2_alt", "label": "Small image description (alt text)" },
+    {
+      "type": "select", "id": "visual", "label": "Picture style",
+      "options": [{ "value": "image", "label": "Single photo" }, { "value": "collage", "label": "Collage of six photos inside the frame" }],
+      "default": "image"
+    },
+    { "type": "image_picker", "id": "collage_1", "label": "Collage photo 1 (tall, centre)" },
+    { "type": "image_picker", "id": "collage_2", "label": "Collage photo 2 (left, top)" },
+    { "type": "image_picker", "id": "collage_3", "label": "Collage photo 3 (left, bottom)" },
+    { "type": "image_picker", "id": "collage_4", "label": "Collage photo 4 (right, top)" },
+    { "type": "image_picker", "id": "collage_5", "label": "Collage photo 5 (centre, bottom)" },
+    { "type": "image_picker", "id": "collage_6", "label": "Collage photo 6 (right, bottom)" },
+    { "type": "text", "id": "collage_assets", "label": "Bundled collage photo files", "info": "Comma separated, in the order above; used where no photo is chosen. e.g. story-1.jpg, story-2.jpg" },
+    { "type": "text", "id": "collage_alts", "label": "Collage photo descriptions (alt text)", "info": "Separated by | in the order above." },
+    { "type": "checkbox", "id": "frame", "label": "Dark border around images", "default": true },
+    { "type": "color", "id": "frame_color", "label": "Border colour", "default": "#3E2519" },
+    { "type": "range", "id": "frame_width", "label": "Border width", "min": 2, "max": 24, "step": 1, "unit": "px", "default": 12 },
+    {
+      "type": "select", "id": "shape", "label": "Main image shape",
+      "options": [
+        { "value": "arch", "label": "Arch" },
+        { "value": "mehrab", "label": "Mehrab (pointed arch)" },
+        { "value": "rounded", "label": "Soft rectangle" }
+      ],
+      "default": "arch"
+    },
+    {
+      "type": "select", "id": "media_position", "label": "Image position (desktop)",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }],
+      "default": "left"
+    },
+    { "type": "checkbox", "id": "show_motif", "label": "Show block-print motif", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The craft" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Every print, <em>pressed by hand</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hand block printing is a centuries-old craft from Rajasthan. Artisans carve motifs into wooden blocks, then stamp them onto cotton one impression at a time. The tiny irregularities you'll spot are proof of the human hand — no two pieces are ever quite the same.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "button_style", "label": "Button style",
+      "options": [{ "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" }],
+      "default": "outline"
+    },
+    { "type": "checkbox", "id": "pattern", "label": "Subtle block-print pattern background", "default": false },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "sand"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Carved" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Motifs hand-carved into seasoned teak blocks." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Carved", "text": "Motifs hand-carved into seasoned wooden blocks." } },
+        { "type": "step", "settings": { "title": "Stamped", "text": "Pressed onto cotton, one impression at a time." } },
+        { "type": "step", "settings": { "title": "Sun-dried", "text": "Colours set slowly under the Rajasthan sun." } },
+        { "type": "step", "settings": { "title": "Stitched", "text": "Cut and finished into easy everyday silhouettes." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

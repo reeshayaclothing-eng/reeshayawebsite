@@ -1,0 +1,74 @@
+<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, align: 'center' -%}
+    <div class="faq">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'group' -%}
+            <h3 class="faq__group-title" style="margin-top: {% if forloop.first %}0{% else %}2.5rem{% endif %};" {{ block.shopify_attributes }}>{{ block.settings.title }}</h3>
+          {%- when 'question' -%}
+            <details class="acc" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question }}{% render 'icon', icon: 'plus' %}</summary>
+              <div class="acc__body rte">{{ block.settings.answer }}</div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+      {%- if section.settings.show_contact -%}
+        <div class="text-center" style="margin-top: 3rem;">
+          <p class="muted" style="margin-bottom: 1rem;">Still have a question?</p>
+          <a href="{{ section.settings.contact_link | default: '/pages/contact' }}" class="btn btn--outline">Contact us</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- liquid
+  assign faq_q = section.blocks | where: 'type', 'question'
+-%}
+{%- if faq_q.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in faq_q -%}
+          { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "max_blocks": 40,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help centre" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Frequently asked <em>questions</em>" },
+    { "type": "text", "id": "text", "label": "Intro" },
+    { "type": "checkbox", "id": "show_contact", "label": "Show contact button", "default": true },
+    { "type": "url", "id": "contact_link", "label": "Contact link" },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [{ "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "group", "name": "Group heading", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Orders" } ] },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Orders are processed in 2–5 business days and delivered across India in 3–7 business days after dispatch.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

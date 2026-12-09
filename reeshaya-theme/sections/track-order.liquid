@@ -1,0 +1,69 @@
+<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, align: 'center' -%}
+
+    <div class="track">
+      <div class="track__card">
+        {%- render 'icon', icon: 'account' -%}
+        <h3 class="h3">Have an account?</h3>
+        <p>Log in to see every order with its payment status, shipping status and courier tracking link.</p>
+        {%- if customer -%}
+          <a href="{{ routes.account_url }}" class="btn">View my orders</a>
+        {%- else -%}
+          <a href="{{ routes.account_login_url }}" class="btn">Log in</a>
+        {%- endif -%}
+      </div>
+      <div class="track__card">
+        {%- render 'icon', icon: 'mail' -%}
+        <h3 class="h3">Checked out as a guest?</h3>
+        <p>Open your order confirmation or shipping email/SMS and tap <strong>“View your order”</strong>. It shows live status and the courier tracking number.</p>
+        {%- if section.settings.courier_link != blank -%}
+          <a href="{{ section.settings.courier_link }}" class="btn btn--outline" target="_blank" rel="noopener">{{ section.settings.courier_label }}</a>
+        {%- endif -%}
+      </div>
+      <div class="track__card">
+        {%- render 'icon', icon: 'whatsapp' -%}
+        <h3 class="h3">Need a hand?</h3>
+        <p>Share your order number (e.g. #1001) and we'll update you personally.</p>
+        {%- if settings.contact_whatsapp != blank -%}
+          <a href="https://wa.me/{{ settings.contact_whatsapp }}?text={{ 'Hi! I would like to track my order #' | url_encode }}" class="btn btn--outline" target="_blank" rel="noopener">WhatsApp us</a>
+        {%- else -%}
+          <a href="/pages/contact" class="btn btn--outline">Contact us</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.embed != blank -%}
+      <div style="margin-top: 3rem;">{{ section.settings.embed }}</div>
+    {%- endif -%}
+
+    <ol class="timeline" role="list">
+      <li><strong>Confirmed</strong><span>Payment received and order confirmed.</span></li>
+      <li><strong>Packed</strong><span>Processed in 2–5 business days (made-to-order: 7–15).</span></li>
+      <li><strong>Shipped</strong><span>Tracking ID sent by email / SMS / WhatsApp.</span></li>
+      <li><strong>Delivered</strong><span>3–7 business days across India.</span></li>
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order tracking",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Where's my order?" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Track your <em>order</em>" },
+    { "type": "text", "id": "text", "label": "Intro", "default": "Every order is tracked end-to-end in Shopify. Here's how to check yours." },
+    { "type": "url", "id": "courier_link", "label": "Courier tracking page link", "info": "e.g. your shipping partner's public tracking page." },
+    { "type": "text", "id": "courier_label", "label": "Courier button label", "default": "Track on courier site" },
+    { "type": "liquid", "id": "embed", "label": "Tracking widget embed", "info": "Optional: paste a tracking widget from your shipping app (e.g. Shiprocket)." },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [{ "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Order tracking" }]
+}
+{% endschema %}

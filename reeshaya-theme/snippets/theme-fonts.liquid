@@ -1,0 +1,29 @@
+{%- comment -%}
+  Loads the heading + body font pair chosen in Theme settings → Typography.
+{%- endcomment -%}
+{%- liquid
+  case settings.heading_font
+    when 'playfair'
+      assign head_q = 'Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500'
+    when 'fraunces'
+      assign head_q = 'Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400'
+    when 'marcellus'
+      assign head_q = 'Marcellus'
+    else
+      assign head_q = 'Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500'
+  endcase
+
+  case settings.body_font
+    when 'karla'
+      assign body_q = 'Karla:wght@300;400;500;600'
+    when 'dm_sans'
+      assign body_q = 'DM+Sans:wght@300;400;500;600'
+    when 'work_sans'
+      assign body_q = 'Work+Sans:wght@300;400;500;600'
+    else
+      assign body_q = 'Jost:wght@300;400;500;600'
+  endcase
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ head_q }}&family={{ body_q }}&display=swap">

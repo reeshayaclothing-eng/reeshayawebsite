@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="account-auth">
+    {%- render 'motif', type: 'divider' -%}
+    <h1 class="h1">Create account</h1>
+    <p class="account-auth__sub">Track orders, save addresses and hear about new prints first.</p>
+    {%- form 'create_customer', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}<div class="form-msg form-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="form-grid form-grid--2">
+        <div class="field">
+          <label for="RegFirst">First name</label>
+          <input id="RegFirst" class="input" type="text" name="customer[first_name]" autocomplete="given-name" value="{{ form.first_name }}">
+        </div>
+        <div class="field">
+          <label for="RegLast">Last name</label>
+          <input id="RegLast" class="input" type="text" name="customer[last_name]" autocomplete="family-name" value="{{ form.last_name }}">
+        </div>
+      </div>
+      <div class="field">
+        <label for="RegEmail">Email</label>
+        <input id="RegEmail" class="input" type="email" name="customer[email]" autocomplete="email" autocapitalize="off" value="{{ form.email }}" required>
+      </div>
+      <div class="field">
+        <label for="RegPassword">Password</label>
+        <input id="RegPassword" class="input" type="password" name="customer[password]" autocomplete="new-password" required>
+      </div>
+      <label class="checkbox" style="margin-bottom: 1.4rem;">
+        <input type="checkbox" name="customer[accepts_marketing]" value="true">
+        Email me about new prints and offers
+      </label>
+      <button type="submit" class="btn btn--block">Create account</button>
+    {%- endform -%}
+    <p class="account-auth__alt">Already have an account? <a href="{{ routes.account_login_url }}">Log in</a></p>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Register", "settings": [] }
+{% endschema %}

@@ -1,0 +1,56 @@
+{%- comment -%}
+  Slow scrolling text band. Content is duplicated once for a seamless loop;
+  the duplicate is hidden from screen readers. Stops for reduced-motion users.
+{%- endcomment -%}
+<div class="ticker ticker--{{ section.settings.size | default: 'small' }} scheme-{{ section.settings.color_scheme }}" style="--ticker-speed: {{ section.settings.speed }}s;" role="region" aria-label="Brand highlights">
+  <div class="ticker__track">
+    {%- for i in (1..2) -%}
+      <div class="ticker__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        {%- for n in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <span class="ticker__item" {% if i == 1 and n == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text }}</span>
+            <span class="ticker__sep" aria-hidden="true">{% render 'motif', type: 'rosette' %}</span>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Scrolling text band",
+  "enabled_on": { "templates": ["*"], "groups": ["header"] },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "blush", "label": "Muted pink-orange" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "terracotta"
+    },
+    {
+      "type": "select", "id": "size", "label": "Size",
+      "options": [{ "value": "small", "label": "Slim (top of page)" }, { "value": "large", "label": "Large (between homepage sections)" }],
+      "default": "small"
+    },
+    { "type": "range", "id": "speed", "label": "Loop duration (slower = higher)", "min": 20, "max": 90, "step": 5, "unit": "s", "default": 45 }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Text", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Hand block printed" } ] }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling text band",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Hand block printed" } },
+        { "type": "item", "settings": { "text": "Pure breathable cotton" } },
+        { "type": "item", "settings": { "text": "Made with artisans in Jaipur" } },
+        { "type": "item", "settings": { "text": "Designed for every woman" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

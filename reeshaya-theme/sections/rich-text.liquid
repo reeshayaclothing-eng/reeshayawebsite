@@ -1,0 +1,44 @@
+<section class="section scheme-{{ section.settings.color_scheme }}{% if section.settings.pattern %} pattern-bg{% endif %}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="statement{% if section.settings.align == 'left' %} statement--left{% endif %} reveal">
+      {%- if section.settings.show_motif -%}{%- render 'motif', type: 'rosette' -%}{%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="statement__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="statement__text rte">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--outline">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement text",
+  "settings": [
+    { "type": "checkbox", "id": "show_motif", "label": "Show motif", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Designed for every woman" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Clothes that feel like <em>home</em> — soft, unhurried, and made by hand." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "align", "label": "Alignment",
+      "options": [{ "value": "center", "label": "Center" }, { "value": "left", "label": "Left" }],
+      "default": "center"
+    },
+    { "type": "checkbox", "id": "pattern", "label": "Subtle block-print pattern background", "default": false },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Statement text" }]
+}
+{% endschema %}

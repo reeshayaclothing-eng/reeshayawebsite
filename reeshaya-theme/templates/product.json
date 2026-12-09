@@ -1,0 +1,172 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "crumbs": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "stock": {
+          "type": "stock",
+          "settings": {}
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "sizes": {
+          "type": "size_guide",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true
+          }
+        },
+        "notes": {
+          "type": "notes",
+          "settings": {
+            "line_1": "Dispatched within 24–48 hours · Free shipping above ₹2,999",
+            "line_2": "Size exchange within 48 hours of delivery",
+            "line_3": "Hand block printed — slight irregularities are part of its charm"
+          }
+        },
+        "desc": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "source": "description",
+            "open": true
+          }
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Fabric & care",
+            "icon": "leaf",
+            "source": "metafield",
+            "content": "<p><strong>Fabric:</strong> lightweight pure cotton.</p><p><strong>Care:</strong> first wash dry clean. After that, hand wash gently in cold water, separately, with mild detergent. Dry in shade and iron on the reverse.</p>",
+            "open": false,
+            "mf_namespace": "custom",
+            "mf_key": "fabric_care"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping & exchanges",
+            "icon": "truck",
+            "source": "custom",
+            "content": "<p>Orders are processed in 2–5 business days (made-to-order pieces in 7–15) and delivered across India in 3–7 business days after dispatch. Free shipping on orders above ₹2,999.</p><p>Size exchanges and returns for damaged, defective or wrong items can be requested within 48 hours of delivery. <a href=\"/pages/faq\">Read the full policy</a>.</p>",
+            "open": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "crumbs",
+        "title",
+        "price",
+        "stock",
+        "divider",
+        "picker",
+        "sizes",
+        "buy",
+        "notes",
+        "desc",
+        "care",
+        "shipping",
+        "share"
+      ],
+      "settings": {
+        "gallery_layout": "grid",
+        "enable_zoom": true,
+        "sticky_atc": true,
+        "low_stock_threshold": 5
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "eyebrow": "Complete the look",
+        "heading": "You may also <em>love</em>",
+        "limit": 8,
+        "color_scheme": "ivory",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    },
+    "promises": {
+      "type": "usp-bar",
+      "blocks": {
+        "p1": {
+          "type": "item",
+          "settings": {
+            "icon": "block",
+            "title": "Hand block printed",
+            "text": "By artisans in Rajasthan"
+          }
+        },
+        "p2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Pure cotton",
+            "text": "Breathable & soft"
+          }
+        },
+        "p3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Ships in 24–48 hours",
+            "text": "Free above ₹2,999"
+          }
+        },
+        "p4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure checkout",
+            "text": "UPI, cards & more"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "color_scheme": "sand",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related",
+    "promises"
+  ]
+}

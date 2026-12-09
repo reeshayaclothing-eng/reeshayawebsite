@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "track-order",
+      "settings": {
+        "eyebrow": "Where's my order?",
+        "heading": "Track your <em>order</em>",
+        "text": "Every order is tracked end-to-end in Shopify. Here's how to check yours.",
+        "courier_label": "Track on courier site",
+        "color_scheme": "ivory",
+        "padding_top": 64,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": ["main"]
+}

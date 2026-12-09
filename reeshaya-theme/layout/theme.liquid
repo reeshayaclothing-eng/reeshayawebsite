@@ -1,0 +1,93 @@
+<!doctype html>
+<html class="no-js{% if settings.reveal_animations %} has-reveal{% endif %}" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_bg }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'favicon-r.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'favicon-r.png' | asset_url }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+    {%- render 'theme-fonts' -%}
+    {%- render 'css-variables' -%}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+      window.theme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }},
+          recommendations: {{ routes.product_recommendations_url | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        strings: {
+          addToCart: "Add to bag",
+          soldOut: "Sold out",
+          unavailable: "Unavailable",
+          inStock: "In stock — ready to ship",
+          lowStock: "Only [count] left",
+          outOfStock: "Currently out of stock",
+          off: "off",
+          error: "Something went wrong. Please try again."
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}--{{ template.suffix }}{% endif %}">
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {%- unless template.name == 'index' -%}
+        {%- comment -%} Back button on every page except the homepage (theme.js → data-back) {%- endcomment -%}
+        <div class="container backbar">
+          <a href="{{ routes.root_url }}" class="back-btn" data-back>{% render 'icon', icon: 'chevron-left' %}<span>Back</span></a>
+        </div>
+      {%- endunless -%}
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <dialog class="lightbox" id="Lightbox" aria-label="Image zoom">
+      <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Close">
+        {%- render 'icon', icon: 'close' -%}
+      </button>
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="1" height="1" data-lightbox-img>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+  </body>
+</html>

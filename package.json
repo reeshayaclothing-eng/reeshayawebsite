@@ -1,0 +1,12 @@
+{
+  "name": "reeshaya-website",
+  "private": true,
+  "description": "Reeshaya Shopify theme + local design preview",
+  "scripts": {
+    "predev": "npm --prefix local-preview install --no-audit --no-fund --silent",
+    "dev": "node --watch-path=local-preview --watch-preserve-output local-preview/server.js",
+    "start": "npm run dev",
+    "refresh-products": "node local-preview/fetch-products.js",
+    "shopify": "cd reeshaya-theme && shopify theme dev"
+  }
+}

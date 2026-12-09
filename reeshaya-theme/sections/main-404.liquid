@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="empty" style="padding-block: clamp(4rem, 10vw, 8rem);">
+    {%- render 'motif', type: 'rosette' -%}
+    <p class="eyebrow" style="justify-content: center;">Error 404</p>
+    <h1>This page has wandered off</h1>
+    <p>The link may be old — our store has moved to a new home. Try searching or start from our latest prints.</p>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="inline-form" style="max-width: 26rem; margin: 0 auto 2rem;">
+      <label for="NotFoundSearch" class="visually-hidden">Search</label>
+      <input id="NotFoundSearch" class="input" type="search" name="q" placeholder="Search the store">
+      <button type="submit" aria-label="Search">{% render 'icon', icon: 'search' %}</button>
+    </form>
+    <a href="{{ routes.all_products_collection_url }}" class="btn">Shop all</a>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

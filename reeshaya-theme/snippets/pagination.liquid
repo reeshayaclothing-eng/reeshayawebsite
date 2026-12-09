@@ -1,0 +1,30 @@
+{%- comment -%} Param: paginate (the paginate object) {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="Pagination">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="pagination__arrow" aria-label="Previous page">{% render 'icon', icon: 'chevron-left' %}</a>
+    {%- else -%}
+      <span class="pagination__arrow is-disabled" aria-hidden="true">{% render 'icon', icon: 'chevron-left' %}</span>
+    {%- endif -%}
+
+    <ul class="pagination__list">
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}" class="pagination__num" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span class="pagination__num is-current" aria-current="page">{{ part.title }}</span>
+          {%- else -%}
+            <span class="pagination__num">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="pagination__arrow" aria-label="Next page">{% render 'icon', icon: 'chevron-right' %}</a>
+    {%- else -%}
+      <span class="pagination__arrow is-disabled" aria-hidden="true">{% render 'icon', icon: 'chevron-right' %}</span>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

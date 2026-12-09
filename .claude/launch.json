@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reeshaya-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "local-preview/server.js"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "reeshaya-preview-check",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "local-preview/server.js",
+        "4174"
+      ],
+      "port": 4174
+    }
+  ]
+}

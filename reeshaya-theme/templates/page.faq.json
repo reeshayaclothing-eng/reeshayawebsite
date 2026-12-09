@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "faq",
+      "blocks": {
+        "g1": { "type": "group", "settings": { "title": "Orders & shipping" } },
+        "q1": { "type": "question", "settings": { "question": "How long does it take to process my order?", "answer": "<p>Ready-to-ship orders are processed within 2–5 business days of confirmation (most leave us within 24–48 hours). Made-to-order outfits take 7–15 business days before dispatch.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Once dispatched, orders reach most locations across India in 3–7 business days.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Do you offer free shipping?", "answer": "<p>Yes — shipping is free on all orders above ₹2,999. For smaller orders the shipping charge is shown at checkout before you pay.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "How do I track my order?", "answer": "<p>As soon as your order ships, we send a tracking ID by email, SMS or WhatsApp. You can also log in to your account, or visit our <a href=\"/pages/track-order\">order tracking page</a>.</p>" } },
+        "q5": { "type": "question", "settings": { "question": "Can I cancel my order?", "answer": "<p>You can cancel within 24 hours of placing your order, as long as it hasn't shipped. Made-to-order pieces that are already in production can't be cancelled.</p>" } },
+        "g2": { "type": "group", "settings": { "title": "Returns & exchanges" } },
+        "q6": { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>We accept returns for items that arrive damaged, defective or different from what you ordered. Please contact us within 48 hours of delivery with clear photos or a video of the product and packaging.</p>" } },
+        "q7": { "type": "question", "settings": { "question": "Can I exchange for a different size?", "answer": "<p>Yes. Size exchanges can be requested within 48 hours of receiving your order, subject to stock. Replacements are dispatched within 5–10 business days.</p>" } },
+        "q8": { "type": "question", "settings": { "question": "Which items can't be returned?", "answer": "<p>Made-to-order or customised pieces, sale or promotional items, and items that have been worn, washed, altered, or returned without original tags and packaging.</p>" } },
+        "q9": { "type": "question", "settings": { "question": "How long do refunds take?", "answer": "<p>Approved refunds are processed within 7–10 business days to your original payment method. Original shipping charges are non-refundable.</p>" } },
+        "q10": { "type": "question", "settings": { "question": "My parcel arrived damaged. What should I do?", "answer": "<p>We're sorry! Please message us within 24 hours of delivery with clear photos of the outer package and the product, and we'll make it right.</p>" } },
+        "g3": { "type": "group", "settings": { "title": "Products & care" } },
+        "q11": { "type": "question", "settings": { "question": "How do I find my size?", "answer": "<p>Every product page has a size guide. Our sizes follow bust measurements: S (34\"), M (36\"), L (38\") and XL (40\"). Between sizes? Size up for a relaxed fit, or message us for help.</p>" } },
+        "q12": { "type": "question", "settings": { "question": "Why does my print look slightly different from the photo?", "answer": "<p>Each piece is hand block printed, so slight variations in colour, alignment and texture are natural — they're the signature of handmade craft, not a defect.</p>" } },
+        "q13": { "type": "question", "settings": { "question": "How should I care for hand block printed clothes?", "answer": "<p>We recommend dry cleaning for the first wash. After that, hand wash gently in cold water, separately, with a mild detergent and dry in shade.</p>" } },
+        "g4": { "type": "group", "settings": { "title": "Payments" } },
+        "q14": { "type": "question", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>All payment options available to you — such as UPI, cards, net banking and wallets — are shown at checkout. Payments are processed securely by our payment partner; we never see or store your card details.</p>" } },
+        "q15": { "type": "question", "settings": { "question": "Do you have a first-order discount?", "answer": "<p>Yes! Use code <strong>FIRST10</strong> for 10% off your first order. Type it into the discount box in your bag (or tap the code shown there), or enter it at checkout. It can be used once per customer.</p>" } }
+      },
+      "block_order": ["g1", "q1", "q2", "q3", "q4", "q5", "g2", "q6", "q7", "q8", "q9", "q10", "g3", "q11", "q12", "q13", "g4", "q14", "q15"],
+      "settings": {
+        "eyebrow": "Help centre",
+        "heading": "Frequently asked <em>questions</em>",
+        "show_contact": true,
+        "contact_link": "/pages/contact",
+        "color_scheme": "ivory",
+        "padding_top": 64,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Reeshaya logo artwork (dress + R + "eeshaya"). Size follows the font-size of where it is used.
+  Params:
+    variant: 'light' for dark backgrounds (footer) — cream lettering, blush R
+    class, style: extra class / inline style (e.g. style: 'font-size: 2rem')
+  Falls back to the shop name in text when "Use the Reeshaya logo artwork" is off.
+{%- endcomment -%}
+{%- liquid
+  assign logo_src = 'logo-reeshaya.png'
+  if variant == 'light'
+    assign logo_src = 'logo-reeshaya-light.png'
+  endif
+-%}
+{%- if settings.use_monogram -%}
+  <span class="brand logo__text{% if class %} {{ class }}{% endif %}"{% if style %} style="{{ style }}"{% endif %}>
+    <img class="brand__img" src="{{ logo_src | asset_url }}" alt="{{ shop.name | escape }}" width="1200" height="356" loading="eager" decoding="async">
+  </span>
+{%- else -%}
+  <span class="logo__text{% if class %} {{ class }}{% endif %}"{% if style %} style="{{ style }}"{% endif %}>{{ shop.name | downcase }}</span>
+{%- endif -%}

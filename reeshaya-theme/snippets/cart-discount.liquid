@@ -1,0 +1,40 @@
+{%- comment -%}
+  Discount code box for the cart page and the bag drawer.
+  theme.js sends the code to Shopify's cart (POST /cart/update.js with "discount"), so it is saved on the
+  cart and carried into Shopify checkout. The code itself must exist in Shopify Admin → Discounts.
+  Params: id (unique suffix for the input id)
+{%- endcomment -%}
+{%- assign hint_code = settings.discount_code | strip | upcase -%}
+{%- assign hint_used = false -%}
+<div class="cart-discount" data-cart-discount>
+  {%- if cart.discount_applications.size > 0 -%}
+    <div class="discount-tags">
+      {%- for app in cart.discount_applications -%}
+        {%- assign app_title = app.title | upcase -%}
+        {%- if app_title == hint_code -%}{%- assign hint_used = true -%}{%- endif -%}
+        <span class="discount-tag"{% if app.type == 'discount_code' %} data-discount-code="{{ app.title | escape }}"{% endif %}>
+          {%- render 'icon', icon: 'sparkle' -%}{{ app.title }}
+          {%- if app.type == 'discount_code' -%}
+            <button type="button" class="discount-tag__remove" data-discount-remove="{{ app.title | escape }}" aria-label="Remove code {{ app.title | escape }}">{% render 'icon', icon: 'close' %}</button>
+          {%- endif -%}
+        </span>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <form class="inline-form" data-discount-form novalidate>
+    <label for="CartDiscount-{{ id }}" class="visually-hidden">Discount code</label>
+    <input id="CartDiscount-{{ id }}" class="input" type="text" name="discount" placeholder="Discount code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button type="submit">Apply</button>
+  </form>
+  <p class="discount-msg" data-discount-msg role="status" aria-live="polite" hidden></p>
+
+  {%- if hint_code != blank and hint_used == false and settings.discount_hint != blank -%}
+    {%- assign hint_parts = settings.discount_hint | split: '[code]' -%}
+    <p class="discount-hint">
+      {{- hint_parts[0] -}}
+      <button type="button" class="discount-hint__code" data-discount-apply="{{ hint_code | escape }}" aria-label="Apply code {{ hint_code | escape }}">{{ hint_code }}</button>
+      {{- hint_parts[1] -}}
+    </p>
+  {%- endif -%}
+</div>

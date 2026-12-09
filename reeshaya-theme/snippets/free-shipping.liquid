@@ -1,0 +1,21 @@
+{%- assign fs_threshold = settings.free_shipping_threshold | times: 100 -%}
+{%- if fs_threshold > 0 -%}
+  {%- liquid
+    assign fs_remaining = fs_threshold | minus: cart.total_price
+    assign fs_pct = cart.total_price | times: 100 | divided_by: fs_threshold
+    if fs_pct > 100
+      assign fs_pct = 100
+    endif
+  -%}
+  <div class="ship-bar{% if fs_remaining <= 0 %} is-complete{% endif %}">
+    <p class="ship-bar__text">
+      {%- render 'icon', icon: 'truck' -%}
+      {%- if fs_remaining > 0 -%}
+        <span>You're <strong>{{ fs_remaining | money }}</strong> away from free shipping</span>
+      {%- else -%}
+        <span>Lovely — your order ships <strong>free</strong></span>
+      {%- endif -%}
+    </p>
+    <div class="ship-bar__track" aria-hidden="true"><span style="width: {{ fs_pct }}%"></span></div>
+  </div>
+{%- endif -%}

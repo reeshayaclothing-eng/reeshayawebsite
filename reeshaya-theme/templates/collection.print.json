@@ -1,0 +1,131 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-print",
+      "blocks": {
+        "ikkat": {
+          "type": "print",
+          "settings": {
+            "match": "ikkat, ikat",
+            "title": "Ikkat",
+            "origin": "Resist-dyed handloom",
+            "text": "<p>Ikkat is resist-dyed before it is woven: the yarns are tied and dyed, so the pattern appears on the loom with soft, feathered edges.</p>",
+            "cover": "print-ikkat.jpg",
+            "demo_images": "fabric-ikkat-1.jpg, fabric-ikkat-2.jpg, fabric-ikkat-3.jpg",
+            "price": "₹180"
+          }
+        },
+        "kalamkari": {
+          "type": "print",
+          "settings": {
+            "match": "kalamkari",
+            "title": "Kalamkari",
+            "origin": "Pen-drawn heritage",
+            "text": "<p>Kalamkari means “pen work”. Flowers, vines and paisleys are drawn or block printed, then filled with rich, earthy colour.</p>",
+            "cover": "print-kalamkari.jpg",
+            "demo_images": "fabric-kalamkari-1.jpg, fabric-kalamkari-2.jpg, fabric-kalamkari-3.jpg",
+            "price": "₹220"
+          }
+        },
+        "bagru": {
+          "type": "print",
+          "settings": {
+            "match": "bagru",
+            "title": "Bagru",
+            "origin": "Natural dyes · hand block",
+            "text": "<p>From the village of Bagru in Rajasthan: hand block printed in natural reds, blacks and ochres on a soft off-white ground.</p>",
+            "cover": "print-bagru.jpg",
+            "demo_images": "fabric-bagru-1.jpg, fabric-bagru-2.jpg, fabric-bagru-3.jpg",
+            "price": "₹290"
+          }
+        },
+        "dabu": {
+          "type": "print",
+          "settings": {
+            "match": "dabu",
+            "title": "Dabu",
+            "origin": "Mud-resist · indigo",
+            "text": "<p>Dabu is a mud-resist print. A clay paste is blocked onto the cloth before dyeing, leaving the motifs in soft, crackled relief.</p>",
+            "cover": "print-dabu.jpg",
+            "demo_images": "fabric-dabu-1.jpg, fabric-dabu-2.jpg, fabric-dabu-3.jpg",
+            "price": "₹299"
+          }
+        },
+        "vanaspati": {
+          "type": "print",
+          "settings": {
+            "match": "vanaspati, vansapti",
+            "title": "Vanaspati",
+            "origin": "Botanical motifs",
+            "text": "<p>Vanaspati means “plant life”. Leaves, buds and blooms are hand block printed in layered colours for an easy, botanical feel.</p>",
+            "cover": "print-vanaspati.jpg",
+            "demo_images": "fabric-vanaspati-1.jpg, fabric-vanaspati-2.jpg, fabric-vanaspati-3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "ikkat",
+        "kalamkari",
+        "bagru",
+        "dabu",
+        "vanaspati"
+      ],
+      "settings": {
+        "color_scheme": "ivory",
+        "unit": "/ metre"
+      }
+    },
+    "promises": {
+      "type": "usp-bar",
+      "blocks": {
+        "p1": {
+          "type": "item",
+          "settings": {
+            "icon": "block",
+            "title": "Hand block printed",
+            "text": "By artisans in Rajasthan"
+          }
+        },
+        "p2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Pure cotton",
+            "text": "Breathable & soft"
+          }
+        },
+        "p3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Ships in 24–48 hours",
+            "text": "Free above ₹2,999"
+          }
+        },
+        "p4": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy size exchange",
+            "text": "Request within 48 hours"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "color_scheme": "sand",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "promises"
+  ]
+}

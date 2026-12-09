@@ -1,0 +1,60 @@
+<div class="container page-head">
+  <p class="eyebrow">Search</p>
+  {%- if search.performed -%}
+    <h1>{% if search.results_count > 0 %}Results for “{{ search.terms | escape }}”{% else %}Nothing found for “{{ search.terms | escape }}”{% endif %}</h1>
+  {%- else -%}
+    <h1>What are you looking for?</h1>
+  {%- endif -%}
+  <form action="{{ routes.search_url }}" method="get" role="search" class="inline-form" style="max-width: 34rem; margin: 1.6rem auto 0;">
+    <label for="SearchPageInput" class="visually-hidden">Search</label>
+    <input id="SearchPageInput" class="input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search the store">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" aria-label="Search">{% render 'icon', icon: 'search' %}</button>
+  </form>
+</div>
+
+<div class="container" style="padding-bottom: clamp(3rem, 6vw, 5rem);">
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      {%- if search.results_count > 0 -%}
+        <p class="toolbar__count" style="margin-bottom: 1.5rem; text-align: center;">{{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }}</p>
+        <div class="grid grid--4">
+          {%- for item in search.results -%}
+            {%- case item.object_type -%}
+              {%- when 'product' -%}
+                {%- render 'product-card', product: item -%}
+              {%- when 'article' -%}
+                <a href="{{ item.url }}" class="acard">
+                  <div class="media">
+                    {%- if item.image -%}{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '25vw', widths: '300,600' }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+                  </div>
+                  <p class="acard__meta">Journal</p>
+                  <h3 class="h4">{{ item.title }}</h3>
+                </a>
+              {%- when 'page' -%}
+                <a href="{{ item.url }}" class="acard">
+                  <p class="acard__meta">Page</p>
+                  <h3 class="h4">{{ item.title }}</h3>
+                  <p>{{ item.content | strip_html | truncatewords: 20 }}</p>
+                </a>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- else -%}
+        <div class="empty">
+          {%- render 'motif', type: 'rosette' -%}
+          <p>Check the spelling or try a broader word like “kurta”, “dress” or “co-ord”.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn">Browse everything</a>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+<article class="container" style="padding-bottom: clamp(3rem, 6vw, 5rem);">
+  <header class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb" style="justify-content: center;">
+      <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ blog.url }}">{{ blog.title }}</a>
+    </nav>
+    <h1>{{ article.title }}</h1>
+    <p class="acard__meta">{{ article.published_at | date: '%d %B %Y' }}{% if article.author %} · {{ article.author }}{% endif %}</p>
+  </header>
+  {%- if article.image -%}
+    <div class="media article__hero">
+      {{ article.image | image_url: width: 2000 | image_tag: widths: '750,1100,1500,2000', sizes: '100vw', loading: 'eager' }}
+    </div>
+  {%- endif -%}
+  <div class="container--narrow" style="margin-inline: auto;">
+    <div class="rte">{{ article.content }}</div>
+    {%- if article.tags.size > 0 -%}
+      <div class="coll-chips" style="margin-top: 2.5rem; justify-content: flex-start;">
+        {%- for tag in article.tags -%}<a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="chip">{{ tag }}</a>{%- endfor -%}
+      </div>
+    {%- endif -%}
+    <p style="margin-top: 2.5rem;"><a href="{{ blog.url }}" class="link-arrow">Back to {{ blog.title }} {% render 'icon', icon: 'arrow-right' %}</a></p>
+  </div>
+  <script type="application/ld+json">{{ article | structured_data }}</script>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

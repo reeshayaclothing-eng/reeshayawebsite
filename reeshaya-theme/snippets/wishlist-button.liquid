@@ -1,0 +1,10 @@
+{%- comment -%} Params: product, class (optional) {%- endcomment -%}
+<button
+  type="button"
+  class="wish{% if class %} {{ class }}{% endif %}"
+  data-wishlist-toggle="{{ product.handle }}"
+  aria-pressed="false"
+  aria-label="Save {{ product.title | escape }} to wishlist"
+>
+  {%- render 'icon', icon: 'heart' -%}
+</button>

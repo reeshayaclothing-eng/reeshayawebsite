@@ -1,0 +1,50 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg-1": {
+          "type": "message",
+          "settings": {
+            "text": "10% off your first order · code FIRST10",
+            "link": "/collections/all"
+          }
+        },
+        "msg-2": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping on orders above ₹2,999"
+          }
+        },
+        "msg-3": {
+          "type": "message",
+          "settings": {
+            "text": "Dispatched within 24–48 hours"
+          }
+        }
+      },
+      "block_order": [
+        "msg-1",
+        "msg-2",
+        "msg-3"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "tagline": "Hand block printed · Made in India",
+        "menu": "main-menu",
+        "show_phone": false,
+        "menu_image_caption": "New: the summer edit",
+        "track_link": "/pages/track-order"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

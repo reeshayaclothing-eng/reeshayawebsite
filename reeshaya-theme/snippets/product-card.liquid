@@ -1,0 +1,161 @@
+{%- comment -%}
+  Product card.
+  Params:
+  - product: product object (blank renders a placeholder card)
+  - index: number, used for placeholders
+  - ph_label: optional text for a 'coming soon' style placeholder (no fake name/price)
+  - eager: true for above-the-fold cards
+  - sizes: image sizes attribute override
+{%- endcomment -%}
+{%- liquid
+  assign img_sizes = sizes | default: '(min-width: 1200px) 22vw, (min-width: 750px) 31vw, 47vw'
+  if eager
+    assign img_loading = 'eager'
+  else
+    assign img_loading = 'lazy'
+  endif
+-%}
+
+{%- if product == blank or product.title == blank -%}
+  {%- assign ph = index | default: 1 | modulo: 6 | plus: 1 -%}
+  {%- if ph_label != blank -%}
+    <div class="card card--placeholder card--soon">
+      <div class="card__media"><span class="card__soon">{% render 'motif', type: 'rosette' %}<span>{{ ph_label }}</span></span></div>
+    </div>
+  {%- else -%}
+  <div class="card card--placeholder">
+    <div class="card__media">
+      {{ 'product-' | append: ph | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+    <div class="card__info">
+      <span class="card__title">Your product's name</span>
+      <div class="price"><span class="price__now">{{ 99900 | money }}</span></div>
+    </div>
+  </div>
+  {%- endif -%}
+{%- else -%}
+  {%- liquid
+    assign show_secondary = settings.card_secondary_image
+    if product.media.size < 2
+      assign show_secondary = false
+    endif
+
+    assign is_new = false
+    if product.tags contains 'new' or product.tags contains 'New'
+      assign is_new = true
+    elsif settings.new_badge_days > 0 and product.published_at
+      assign now_s = 'now' | date: '%s' | plus: 0
+      assign pub_s = product.published_at | date: '%s' | plus: 0
+      assign age_days = now_s | minus: pub_s | divided_by: 86400
+      if age_days <= settings.new_badge_days
+        assign is_new = true
+      endif
+    endif
+
+    assign on_sale = false
+    if product.compare_at_price > product.price and product.available
+      assign on_sale = true
+      assign save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor
+    endif
+
+    assign quick_mode = 'none'
+    if settings.card_quick_add and product.available
+      if product.has_only_default_variant
+        assign quick_mode = 'single'
+      elsif product.options.size == 1 and product.variants.size <= 10
+        assign quick_mode = 'sizes'
+      else
+        assign quick_mode = 'link'
+      endif
+    endif
+  -%}
+  <div class="card{% unless product.available %} card--soldout{% endunless %}" data-card>
+    <div class="card__media">
+      <a href="{{ product.url }}" class="card__img-link" tabindex="-1" aria-hidden="true">
+        {%- if product.featured_media -%}
+          {{
+            product.featured_media
+            | image_url: width: 900
+            | image_tag:
+              widths: '240,360,480,600,750,900',
+              sizes: img_sizes,
+              loading: img_loading,
+              class: 'card__img card__img--1'
+          }}
+          {%- if show_secondary -%}
+            {{
+              product.media[1]
+              | image_url: width: 900
+              | image_tag:
+                widths: '240,360,480,600,750,900',
+                sizes: img_sizes,
+                loading: 'lazy',
+                class: 'card__img card__img--2'
+            }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+
+      <div class="card__badges">
+        {%- unless product.available -%}
+          <span class="badge badge--soldout">Sold out</span>
+        {%- else -%}
+          {%- if on_sale -%}<span class="badge badge--sale">{{ save_pct }}% off</span>{%- endif -%}
+          {%- if is_new -%}<span class="badge badge--new">New</span>{%- endif -%}
+        {%- endunless -%}
+      </div>
+
+      {%- if settings.wishlist_enable -%}
+        {%- render 'wishlist-button', product: product -%}
+      {%- endif -%}
+
+      {%- case quick_mode -%}
+        {%- when 'single' -%}
+          <div class="quick">
+            <button type="button" class="quick__btn" data-quick-add="{{ product.selected_or_first_available_variant.id }}">
+              {%- render 'icon', icon: 'plus' -%} Add to bag
+            </button>
+          </div>
+        {%- when 'sizes' -%}
+          <div class="quick">
+            <p class="quick__label">Quick add · {{ product.options.first }}</p>
+            <div class="quick__sizes">
+              {%- for v in product.variants -%}
+                <button
+                  type="button"
+                  class="quick__size"
+                  data-quick-add="{{ v.id }}"
+                  {% unless v.available %}disabled aria-label="{{ v.title }} — sold out"{% endunless %}
+                >
+                  {{- v.title -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- when 'link' -%}
+          <div class="quick">
+            <a href="{{ product.url }}" class="quick__btn">Choose options</a>
+          </div>
+      {%- endcase -%}
+    </div>
+
+    <div class="card__info">
+      <a href="{{ product.url }}" class="card__title">{{ product.title | escape }}</a>
+      {%- render 'price', product: product -%}
+      {%- if settings.card_show_sizes and product.has_only_default_variant == false -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign oname = option.name | downcase -%}
+          {%- if oname contains 'size' -%}
+            <p class="card__sizes">
+              {%- for value in option.values -%}
+                <span{% if value.available == false %} class="is-out"{% endif %}>{{ value }}</span>
+              {%- endfor -%}
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

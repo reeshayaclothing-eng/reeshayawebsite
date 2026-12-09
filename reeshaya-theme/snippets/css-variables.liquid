@@ -1,0 +1,75 @@
+{%- liquid
+  case settings.heading_font
+    when 'playfair'
+      assign f_head = "'Playfair Display', Georgia, serif"
+      assign head_weight = 400
+    when 'fraunces'
+      assign f_head = "'Fraunces', Georgia, serif"
+      assign head_weight = 300
+    when 'marcellus'
+      assign f_head = "'Marcellus', Georgia, serif"
+      assign head_weight = 400
+    else
+      assign f_head = "'Cormorant Garamond', 'Cormorant', Georgia, serif"
+      assign head_weight = 500
+  endcase
+
+  case settings.body_font
+    when 'karla'
+      assign f_body = "'Karla', system-ui, sans-serif"
+    when 'dm_sans'
+      assign f_body = "'DM Sans', system-ui, sans-serif"
+    when 'work_sans'
+      assign f_body = "'Work Sans', system-ui, sans-serif"
+    else
+      assign f_body = "'Jost', system-ui, sans-serif"
+  endcase
+
+  case settings.card_ratio
+    when 'tall'
+      assign card_ratio = '2 / 3'
+    when 'square'
+      assign card_ratio = '1 / 1'
+    else
+      assign card_ratio = '3 / 4'
+  endcase
+
+  case settings.button_style
+    when 'soft'
+      assign radius = '6px'
+    when 'pill'
+      assign radius = '999px'
+    else
+      assign radius = '0px'
+  endcase
+
+  assign head_scale = settings.heading_scale | divided_by: 100.0
+-%}
+<style>
+  :root {
+    --c-bg: {{ settings.color_bg }};
+    --c-surface: {{ settings.color_surface }};
+    --c-text: {{ settings.color_text }};
+    --c-muted: {{ settings.color_muted }};
+    --c-accent: {{ settings.color_accent }};
+    --c-accent-deep: {{ settings.color_accent | color_darken: 10 }};
+    --c-olive: {{ settings.color_olive }};
+    --c-dark: {{ settings.color_dark }};
+    --c-dark-text: {{ settings.color_dark_text }};
+    --c-sale: {{ settings.color_sale }};
+    --c-line: {{ settings.color_text | color_modify: 'alpha', 0.14 }};
+    --c-line-strong: {{ settings.color_text | color_modify: 'alpha', 0.32 }};
+    --c-line-dark: {{ settings.color_dark_text | color_modify: 'alpha', 0.2 }};
+    --c-shadow: {{ settings.color_text | color_modify: 'alpha', 0.45 }};
+
+    --f-head: {{ f_head }};
+    --f-body: {{ f_body }};
+    --head-weight: {{ head_weight }};
+    --head-scale: {{ head_scale }};
+
+    --page-width: {{ settings.page_width }}px;
+    --card-ratio: {{ card_ratio }};
+    --radius-btn: {{ radius }};
+    --logo-width: {{ settings.logo_width }}px;
+  }
+</style>

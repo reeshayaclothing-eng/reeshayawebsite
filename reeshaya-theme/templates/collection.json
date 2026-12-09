@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_image": true,
+        "show_description": true,
+        "chips_menu": "main-menu",
+        "per_page": 24,
+        "columns": "3",
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    },
+    "promises": {
+      "type": "usp-bar",
+      "blocks": {
+        "p1": { "type": "item", "settings": { "icon": "block", "title": "Hand block printed", "text": "By artisans in Rajasthan" } },
+        "p2": { "type": "item", "settings": { "icon": "leaf", "title": "Pure cotton", "text": "Breathable & soft" } },
+        "p3": { "type": "item", "settings": { "icon": "truck", "title": "Ships in 24–48 hours", "text": "Free above ₹2,999" } },
+        "p4": { "type": "item", "settings": { "icon": "return", "title": "Easy size exchange", "text": "Request within 48 hours" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "color_scheme": "sand", "padding_top": 0, "padding_bottom": 0 }
+    }
+  },
+  "order": ["main", "promises"]
+}

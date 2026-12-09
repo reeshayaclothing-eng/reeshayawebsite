@@ -1,0 +1,60 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "heading": "Get in touch"
+          }
+        },
+        "news": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Join the circle",
+            "text": "New prints, restocks and slow-living notes. No spam, ever."
+          }
+        }
+      },
+      "block_order": [
+        "brand",
+        "shop",
+        "help",
+        "contact",
+        "news"
+      ],
+      "settings": {
+        "copyright": "Designed for every woman.",
+        "show_policies": true,
+        "show_payment": true,
+        "show_wordmark": false
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

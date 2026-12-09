@@ -1,0 +1,59 @@
+<div class="container account">
+  <div class="account__head">
+    <div>
+      <p class="eyebrow">My account</p>
+      <h1 class="h1" style="margin: 0;">Namaste, {{ customer.first_name | default: customer.name | default: 'there' }}</h1>
+    </div>
+    <a href="{{ routes.account_logout_url }}" class="link-arrow">Log out {% render 'icon', icon: 'arrow-right' %}</a>
+  </div>
+
+  <div class="account__grid">
+    <div>
+      <h2 class="h3">Order history</h2>
+      {%- paginate customer.orders by 15 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="otable">
+            <thead>
+              <tr><th>Order</th><th>Date</th><th>Payment</th><th>Fulfilment</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td data-label="Order"><a href="{{ order.customer_url }}">{{ order.name }}</a>{% if order.cancelled %}<br><span class="status status--voided">Cancelled</span>{% endif %}</td>
+                  <td data-label="Date">{{ order.created_at | date: '%d %b %Y' }}</td>
+                  <td data-label="Payment"><span class="status status--{{ order.financial_status }}">{{ order.financial_status_label }}</span></td>
+                  <td data-label="Fulfilment"><span class="status status--{{ order.fulfillment_status }}">{{ order.fulfillment_status_label }}</span></td>
+                  <td data-label="Total">{{ order.total_price | money_with_currency }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          {%- render 'pagination', paginate: paginate -%}
+        {%- else -%}
+          <div class="panel">
+            <p style="margin-bottom: 1rem;">You haven't placed any orders yet.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn">Start shopping</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2 class="h3">Account details</h2>
+        <p style="margin-bottom: .6rem;">{{ customer.name }}<br><span class="muted">{{ customer.email }}</span></p>
+        {%- if customer.default_address -%}
+          <address class="address" style="margin-top: 1rem;">{{ customer.default_address | format_address }}</address>
+        {%- endif -%}
+        <p style="margin-top: 1.2rem;"><a href="{{ routes.account_addresses_url }}" class="link-arrow">Manage addresses ({{ customer.addresses_count }}) {% render 'icon', icon: 'arrow-right' %}</a></p>
+      </div>
+      {%- if settings.wishlist_enable -%}
+        <p style="margin-top: 1.2rem;"><a href="{{ settings.wishlist_url }}" class="link-arrow">My wishlist {% render 'icon', icon: 'heart' %}</a></p>
+      {%- endif -%}
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Account", "settings": [] }
+{% endschema %}

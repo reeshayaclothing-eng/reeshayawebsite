@@ -1,0 +1,55 @@
+<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {%- render 'section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, align: 'center' -%}
+    <div class="quotes reveal">
+      {%- for block in section.blocks -%}
+        <figure class="quote" {{ block.shopify_attributes }}>
+          <div class="quote__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..block.settings.rating) -%}★{%- endfor -%}
+          </div>
+          <blockquote class="quote__text">{{ block.settings.quote }}</blockquote>
+          <figcaption class="quote__author">
+            {{ block.settings.author }}{% if block.settings.location != blank %} <span>· {{ block.settings.location }}</span>{% endif %}
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer love",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Kind words" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "From our <em>circle</em>" },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "sand"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Review",
+      "settings": [
+        { "type": "paragraph", "content": "Only use genuine customer reviews." },
+        { "type": "textarea", "id": "quote", "label": "Review", "default": "Paste a real customer review here." },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Customer name" },
+        { "type": "text", "id": "location", "label": "City" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Customer love", "blocks": [{ "type": "quote" }, { "type": "quote" }, { "type": "quote" }] }
+  ]
+}
+{% endschema %}

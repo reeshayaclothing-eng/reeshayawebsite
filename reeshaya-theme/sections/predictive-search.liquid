@@ -1,0 +1,51 @@
+{%- if predictive_search.performed -%}
+  <div data-predictive>
+    {%- if predictive_search.resources.products.size > 0 or predictive_search.resources.collections.size > 0 or predictive_search.resources.pages.size > 0 -%}
+      <div class="predictive__grid">
+        <div>
+          {%- if predictive_search.resources.collections.size > 0 -%}
+            <p class="predictive__heading">Collections</p>
+            <ul class="predictive__links" role="list" style="margin-bottom: 1.2rem;">
+              {%- for c in predictive_search.resources.collections -%}
+                <li><a href="{{ c.url }}" class="link-u">{{ c.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if predictive_search.resources.pages.size > 0 -%}
+            <p class="predictive__heading">Pages</p>
+            <ul class="predictive__links" role="list">
+              {%- for p in predictive_search.resources.pages -%}
+                <li><a href="{{ p.url }}" class="link-u">{{ p.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+        <div>
+          {%- if predictive_search.resources.products.size > 0 -%}
+            <p class="predictive__heading">Products</p>
+            <div class="predictive__products">
+              {%- for product in predictive_search.resources.products -%}
+                <a href="{{ product.url }}" class="pitem">
+                  <div class="media">
+                    {%- if product.featured_media -%}
+                      {{ product.featured_media | image_url: width: 400 | image_tag: widths: '200,300,400', sizes: '(min-width: 990px) 14vw, 45vw', loading: 'lazy' }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </div>
+                  <span class="pitem__title">{{ product.title }}</span>
+                  {%- render 'price', product: product -%}
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+      <p style="margin-top: 1.5rem;">
+        <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options[prefix]=last" class="link-arrow">See all results for “{{ predictive_search.terms | escape }}” {% render 'icon', icon: 'arrow-right' %}</a>
+      </p>
+    {%- else -%}
+      <p class="muted">No matches for “{{ predictive_search.terms | escape }}”. Try “kurta” or “dress”.</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

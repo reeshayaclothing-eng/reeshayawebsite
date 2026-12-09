@@ -1,0 +1,89 @@
+<div class="container account">
+  <div class="account__head">
+    <div>
+      <p class="crumbs"><a href="{{ routes.account_url }}">My account</a><span aria-hidden="true">/</span><span>Order</span></p>
+      <h1 class="h1" style="margin: 0;">Order {{ order.name }}</h1>
+      <p class="muted small" style="margin-top: .4rem;">Placed on {{ order.created_at | date: '%d %B %Y, %I:%M %p' }}</p>
+    </div>
+    <div style="display: flex; gap: .5rem; flex-wrap: wrap;">
+      <span class="status status--{{ order.financial_status }}">Payment: {{ order.financial_status_label }}</span>
+      <span class="status status--{{ order.fulfillment_status }}">{{ order.fulfillment_status_label }}</span>
+    </div>
+  </div>
+
+  {%- if order.cancelled -%}
+    <div class="form-msg form-msg--error" role="status">
+      This order was cancelled on {{ order.cancelled_at | date: '%d %B %Y' }}{% if order.cancel_reason_label %} ({{ order.cancel_reason_label }}){% endif %}. Any refund is returned to your original payment method.
+    </div>
+  {%- endif -%}
+
+  <div class="account__grid">
+    <div>
+      <table class="otable">
+        <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+        <tbody>
+          {%- for line_item in order.line_items -%}
+            <tr>
+              <td data-label="Item">
+                <a href="{{ line_item.url }}">{{ line_item.title }}</a>
+                {%- if line_item.fulfillment -%}
+                  <div class="fulfil">
+                    Shipped {{ line_item.fulfillment.created_at | date: '%d %b %Y' }}
+                    {%- if line_item.fulfillment.tracking_company %} via {{ line_item.fulfillment.tracking_company }}{% endif -%}
+                    {%- if line_item.fulfillment.tracking_number -%}
+                      <br>Tracking:
+                      {%- if line_item.fulfillment.tracking_url %} <a href="{{ line_item.fulfillment.tracking_url }}" target="_blank" rel="noopener">{{ line_item.fulfillment.tracking_number }}</a>{% else %} {{ line_item.fulfillment.tracking_number }}{% endif -%}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                {%- for discount in line_item.discount_allocations -%}
+                  <div class="citem__discount">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</div>
+                {%- endfor -%}
+              </td>
+              <td data-label="Price">{{ line_item.final_price | money }}</td>
+              <td data-label="Qty">{{ line_item.quantity }}</td>
+              <td data-label="Total">{{ line_item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      <div class="totals" style="max-width: 360px; margin: 1.5rem 0 0 auto;">
+        <div class="totals__row"><span>Subtotal</span><span>{{ order.line_items_subtotal_price | money }}</span></div>
+        {%- for discount in order.cart_level_discount_applications -%}
+          <div class="totals__row totals__row--discount"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>
+        {%- endfor -%}
+        {%- for shipping_method in order.shipping_methods -%}
+          <div class="totals__row"><span>Shipping ({{ shipping_method.title }})</span><span>{{ shipping_method.price | money }}</span></div>
+        {%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}
+          <div class="totals__row"><span>{{ tax_line.title }} ({{ tax_line.rate_percentage }}%)</span><span>{{ tax_line.price | money }}</span></div>
+        {%- endfor -%}
+        {%- if order.total_refunded_amount > 0 -%}
+          <div class="totals__row totals__row--discount"><span>Refunded</span><span>−{{ order.total_refunded_amount | money }}</span></div>
+        {%- endif -%}
+        <div class="totals__row totals__row--total"><span>Total</span><span>{{ order.total_net_amount | money_with_currency }}</span></div>
+      </div>
+    </div>
+
+    <aside style="display: grid; gap: 1.2rem; align-content: start;">
+      <div class="panel">
+        <h2 class="h4">Shipping address</h2>
+        {%- if order.shipping_address -%}<address class="address">{{ order.shipping_address | format_address }}</address>{%- else -%}<p class="muted">No shipping required.</p>{%- endif -%}
+      </div>
+      <div class="panel">
+        <h2 class="h4">Billing address</h2>
+        <address class="address">{{ order.billing_address | format_address }}</address>
+      </div>
+      <div class="panel">
+        <h2 class="h4">Need help with this order?</h2>
+        <p class="small muted" style="margin-bottom: 1rem;">For exchanges or issues, contact us within 48 hours of delivery with your order number and photos.</p>
+        <a href="/pages/contact" class="btn btn--sm btn--outline">Contact us</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

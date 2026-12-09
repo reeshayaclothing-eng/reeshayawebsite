@@ -1,0 +1,65 @@
+<section class="section usp-section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px; --gap-top: {{ section.settings.margin_top | default: 0 }}px;">
+  <div class="container">
+    <ul class="usp usp__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="usp__item" {{ block.shopify_attributes }}>
+          {%- render 'icon', icon: block.settings.icon -%}
+          <div>
+            <p class="usp__title">{{ block.settings.title }}</p>
+            {%- if block.settings.text != blank -%}<p class="usp__text">{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promise strip",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "ivory"
+    },
+    { "type": "range", "id": "margin_top", "label": "Space above the strip", "info": "Gap between this strip and the section above it.", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "block", "label": "Printing block" }, { "value": "leaf", "label": "Leaf" }, { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" }, { "value": "shield", "label": "Shield" }, { "value": "hand", "label": "Hand" },
+            { "value": "sparkle", "label": "Sparkle" }, { "value": "package", "label": "Package" }, { "value": "heart", "label": "Heart" }
+          ],
+          "default": "block"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Hand block printed" },
+        { "type": "text", "id": "text", "label": "Text", "default": "By artisans in Rajasthan" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promise strip",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "block", "title": "Hand block printed", "text": "By artisans in Rajasthan" } },
+        { "type": "item", "settings": { "icon": "leaf", "title": "Pure, breathable cotton", "text": "Made for Indian summers" } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Ships in 24–48 hours", "text": "Free above ₹2,999" } },
+        { "type": "item", "settings": { "icon": "return", "title": "Easy size exchange", "text": "Request within 48 hours" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

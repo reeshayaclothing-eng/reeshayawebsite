@@ -1,0 +1,23 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "logo_width": 150,
+      "color_bg": "#F7F1E8",
+      "color_surface": "#EEE3D3",
+      "color_text": "#3B261C",
+      "color_muted": "#7D6656",
+      "color_accent": "#B4583B",
+      "color_olive": "#6F6B3D",
+      "color_dark": "#3E2519",
+      "color_dark_text": "#F3E9DA",
+      "color_sale": "#A3402A",
+      "heading_font": "cormorant",
+      "body_font": "jost",
+      "cart_type": "drawer",
+      "free_shipping_threshold": 2999,
+      "contact_address": "Vashi, Navi Mumbai",
+      "contact_hours": ""
+    }
+  }
+}

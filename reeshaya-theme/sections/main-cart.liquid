@@ -1,0 +1,84 @@
+<div class="cart-page" data-main-cart data-section-id="{{ section.id }}" data-cart-count="{{ cart.item_count }}">
+  <div class="container page-head">
+    <h1>Your bag</h1>
+    {%- if cart.item_count > 0 -%}
+      <p class="page-head__text">{{ cart.item_count }} {{ cart.item_count | pluralize: 'piece', 'pieces' }} · <a href="{{ routes.all_products_collection_url }}" class="text-link">Continue shopping</a></p>
+    {%- endif -%}
+  </div>
+
+  <div class="container" style="padding-bottom: clamp(3rem, 6vw, 5rem);">
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page__grid">
+        <div>
+          {%- render 'free-shipping' -%}
+          <div class="cart-page__items">
+            {%- for item in cart.items -%}
+              {%- render 'cart-item', item: item, index: forloop.index -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <aside class="cart-summary" aria-label="Order summary">
+          <h2>Summary</h2>
+
+          {%- if section.settings.show_discount and settings.cart_show_discount -%}
+            {%- render 'cart-discount', id: 'page' -%}
+          {%- endif -%}
+
+          <form action="{{ routes.cart_url }}" method="post" id="CartForm" novalidate>
+            <div class="totals">
+              <div class="totals__row"><span>Subtotal</span><span>{{ cart.items_subtotal_price | money }}</span></div>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="totals__row totals__row--discount"><span>{{ discount.title }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>
+              {%- endfor -%}
+              <div class="totals__row"><span>Shipping</span><span class="muted">At checkout</span></div>
+              <div class="totals__row totals__row--total"><span>Total</span><span>{{ cart.total_price | money }}</span></div>
+            </div>
+            <p class="totals__note">{% if cart.taxes_included %}Inclusive of all taxes.{% else %}Taxes calculated at checkout.{% endif %}</p>
+
+            {%- if settings.cart_show_note -%}
+              <div class="field">
+                <label for="CartNote">Order note</label>
+                <textarea id="CartNote" class="input" name="note" rows="3" placeholder="Gift message, delivery instructions…" data-cart-note style="min-height: 90px;">{{ cart.note }}</textarea>
+              </div>
+            {%- endif -%}
+
+            <button type="submit" name="checkout" class="btn btn--block">
+              {%- render 'icon', icon: 'shield' -%} Secure checkout
+            </button>
+          </form>
+
+          {%- if additional_checkout_buttons and section.settings.show_additional -%}
+            <div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+
+          <div class="cart-trust">
+            <span>{% render 'icon', icon: 'shield' %}Secure payments</span>
+            <span>{% render 'icon', icon: 'truck' %}Ships in 24–48 hrs</span>
+            <span>{% render 'icon', icon: 'return' %}Easy exchange</span>
+          </div>
+        </aside>
+      </div>
+    {%- else -%}
+      <div class="empty">
+        {%- render 'motif', type: 'rosette' -%}
+        <h2 class="h2">Your bag is waiting</h2>
+        <p>Nothing here yet — discover hand block prints and breathable cotton made for every day.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn">Start shopping</a>
+        {%- if shop.customer_accounts_enabled and customer == nil -%}
+          <p style="margin-top: 1.5rem;"><a href="{{ routes.account_login_url }}" class="text-link">Log in</a> to see items you saved earlier.</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_discount", "label": "Show discount code field", "default": true },
+    { "type": "checkbox", "id": "show_additional", "label": "Show express checkout buttons", "default": true, "info": "Displays accelerated checkouts (e.g. UPI / wallets) when your payment provider supports them." }
+  ]
+}
+{% endschema %}

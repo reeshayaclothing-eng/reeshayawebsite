@@ -1,0 +1,12 @@
+{
+  "name": "reeshaya-local-preview",
+  "private": true,
+  "description": "Dynamic local preview of the Reeshaya Shopify theme with real catalogue data (no Shopify store needed).",
+  "scripts": {
+    "start": "node server.js",
+    "refresh-products": "node fetch-products.js"
+  },
+  "dependencies": {
+    "liquidjs": "^10.0.0"
+  }
+}
