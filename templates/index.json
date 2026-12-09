@@ -110,7 +110,7 @@
           "settings": {
             "collection": "kurtis",
             "title": "Kurtas",
-            "badge": "Signature",
+            "badge": "",
             "image_asset": "category-kurtas.jpg"
           }
         },
