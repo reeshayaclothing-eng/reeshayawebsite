@@ -21,7 +21,7 @@
         "q13": { "type": "question", "settings": { "question": "How should I care for hand block printed clothes?", "answer": "<p>We recommend dry cleaning for the first wash. After that, hand wash gently in cold water, separately, with a mild detergent and dry in shade.</p>" } },
         "g4": { "type": "group", "settings": { "title": "Payments" } },
         "q14": { "type": "question", "settings": { "question": "Which payment methods do you accept?", "answer": "<p>All payment options available to you — such as UPI, cards, net banking and wallets — are shown at checkout. Payments are processed securely by our payment partner; we never see or store your card details.</p>" } },
-        "q15": { "type": "question", "settings": { "question": "Do you have a first-order discount?", "answer": "<p>Yes! Use code <strong>FIRST10</strong> for 10% off your first order. Type it into the discount box in your bag (or tap the code shown there), or enter it at checkout. It can be used once per customer.</p>" } }
+        "q15": { "type": "question", "settings": { "question": "Is there a discount right now?", "answer": "<p>Yes! Our sitewide sale is on: use code <strong>FIRST10</strong> for 10% off everything. Type it into the discount box in your bag (or tap the code shown there), or enter it at checkout.</p>" } }
       },
       "block_order": ["g1", "q1", "q2", "q3", "q4", "q5", "g2", "q6", "q7", "q8", "q9", "q10", "g3", "q11", "q12", "q13", "g4", "q14", "q15"],
       "settings": {

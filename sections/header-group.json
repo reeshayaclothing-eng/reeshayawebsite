@@ -17,7 +17,7 @@
         "msg-1": {
           "type": "message",
           "settings": {
-            "text": "10% off your first order · code FIRST10",
+            "text": "10% off sitewide · code FIRST10",
             "link": "/collections/all"
           }
         },

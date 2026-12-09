@@ -115,8 +115,8 @@
       { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (in store currency)", "default": 2999, "info": "Shows a progress bar in the bag. Set 0 to hide. Configure the matching free rate in Settings → Shipping and delivery." },
       { "type": "checkbox", "id": "cart_show_note", "label": "Show order note on cart page", "default": true },
       { "type": "checkbox", "id": "cart_show_discount", "label": "Show discount code box in the bag", "default": true, "info": "On the cart page and in the bag drawer. Codes are saved on the Shopify cart and carried into checkout." },
-      { "type": "text", "id": "discount_code", "label": "First-order discount code", "default": "FIRST10", "info": "Shown as a one-tap hint under the discount box. Create the same code in Shopify Admin → Discounts, or it will be rejected." },
-      { "type": "text", "id": "discount_hint", "label": "Discount hint", "default": "First order? Use code [code] for 10% off.", "info": "[code] becomes a button that applies the code." }
+      { "type": "text", "id": "discount_code", "label": "Sale discount code", "default": "FIRST10", "info": "Shown as a one-tap hint under the discount box. Leave empty to hide the hint. Create the same code in Shopify Admin → Discounts, or it will be rejected." },
+      { "type": "text", "id": "discount_hint", "label": "Discount hint", "default": "Sitewide sale: use code [code] for 10% off.", "info": "[code] becomes a button that applies the code." }
     ]
   },
   {

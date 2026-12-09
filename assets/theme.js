@@ -439,7 +439,7 @@
           var keep = codes.filter(function (c) { return c !== code; });
           return Discount.send(keep).then(function (d2) {
             Cart.render(d2.sections);
-            Discount.say('Code ' + code + " can't be used on this bag. Check the code, or it may be for first orders only.", true);
+            Discount.say('Code ' + code + " can't be used on this bag. Please check the code and try again.", true);
           });
         })
         .catch(function () {

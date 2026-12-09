@@ -147,7 +147,7 @@
       "type": "newsletter",
       "settings": {
         "heading": "Join the <em>Reeshaya</em> circle",
-        "text": "<p>Be first to see new prints and restocks — plus 10% off your first order with code <strong>FIRST10</strong>.</p>",
+        "text": "<p>Be first to see new prints, restocks and offers. Our sitewide sale is on: 10% off everything with code <strong>FIRST10</strong>.</p>",
         "pattern": true,
         "color_scheme": "ivory",
         "padding_top": 88,

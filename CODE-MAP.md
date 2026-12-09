@@ -40,14 +40,14 @@ config/settings_data.json    ← the saved values of those settings
 |---|---|---|---|---|
 | Page shell, `<head>`, SEO tags, fonts | `layout/theme.liquid`, `snippets/meta-tags.liquid`, `snippets/theme-fonts.liquid` | — | `window.theme` config in `layout/theme.liquid` | Theme settings → Typography |
 | Colour/font/size tokens (CSS variables) | `snippets/css-variables.liquid` | `:root` + colour schemes `.scheme-*` (`:36`) | — | Theme settings → Colours / Typography / Layout |
-| **Announcement bar** ("10% off your first order · code FIRST10") | `sections/announcement-bar.liquid` | Section 6 (`:228`) | `initAnnouncement()` (`:108`): arrows, swipe on phones, pauses on hover | `sections/header-group.json` → `announcement` |
+| **Announcement bar** ("10% off sitewide · code FIRST10") | `sections/announcement-bar.liquid` | Section 6 (`:228`) | `initAnnouncement()` (`:108`): arrows, swipe on phones, pauses on hover | `sections/header-group.json` → `announcement` |
 | **Header**: logo, search/account/wishlist/bag icons | `sections/header.liquid` | Section 6: `.site-header` (`:247`), `.logo` | `initHeader()` (`:92`): sticky shadow, `--header-h` | `header-group.json` → `header`; logo in Theme settings |
 | **Brand logo** (Reeshaya logo artwork: dress + R + "eeshaya") in header, mobile menu, footer, password page, gift card | `snippets/brand-mark.liquid` (rendered by `header.liquid`, `footer.liquid`, `main-password.liquid`, `templates/gift_card.liquid`); images `assets/logo-reeshaya.png` (on light backgrounds) and `assets/logo-reeshaya-light.png` (footer) | `.brand` (`:687`), `.brand__img` | — | Theme settings → Logo & favicon: "Use the Reeshaya logo artwork". An uploaded logo image (Theme settings → Logo, or Header → Logo override) replaces it in the header |
 | **Navigation bar** + dropdowns | `sections/header.liquid` (`<nav class="nav">`) | `.nav` (`:270`, rust orange = theme accent colour, cream text), `.drop` (`:280`) | CSS hover; no JS | **Admin → Navigation → Main menu** (current items: New in, Kurtas ▾, Dresses, Co-ord sets, Tops ▾ (Short tops, Shirts), Bottoms ▾, Our story, Blouses) |
 | Mobile menu drawer | `sections/header.liquid` (`#MenuDrawer`) | `.mnav` (`:301`), drawers section 7 (`:314`) | `Drawer` (`:38`), opened by `[data-open]` (`:61`) | Main menu + Store contact settings |
 | **Back button** ("‹ Back" pill under the header, on every page except the homepage) | `layout/theme.liquid` (`.backbar`, `data-back`) | `.back-btn` (end of `base.css`) | `initBack()` in `theme.js`: goes to the previous page on this site, or to the homepage if the visitor came from elsewhere | — |
 | Search panel + live suggestions | `sections/header.liquid` (`#SearchDrawer`), `sections/predictive-search.liquid` | `.search-panel` (`:347`), `.predictive` (`:356`) | `initSearch()` (`:681`) | Shopify Predictive Search API |
-| Slide-out **bag (cart drawer)** | `sections/cart-drawer.liquid`, `snippets/cart-item.liquid`, `snippets/free-shipping.liquid`, `snippets/cart-discount.liquid` (discount code box + "First order? Use code FIRST10" hint) | Section 23 Cart (`:910`), `.ship-bar` (`:927`) | `Cart` object (`:249`): add/change/render via Section Rendering API | Shopify cart; threshold, discount box on/off, first-order code and hint text in Theme settings → Cart |
+| Slide-out **bag (cart drawer)** | `sections/cart-drawer.liquid`, `snippets/cart-item.liquid`, `snippets/free-shipping.liquid`, `snippets/cart-discount.liquid` (discount code box + "Sitewide sale: use code FIRST10" hint) | Section 23 Cart (`:910`), `.ship-bar` (`:927`) | `Cart` object (`:249`): add/change/render via Section Rendering API | Shopify cart; threshold, discount box on/off, sale code and hint text in Theme settings → Cart |
 | Toast messages ("Saved to wishlist") | `layout/theme.liquid` (`[data-toast]`) | `.toast` (`:339`) | `toast()` (`:26`) | — |
 | Image zoom lightbox | `layout/theme.liquid` (`#Lightbox`) | `.lightbox` (`:341`) | `[data-zoom]` handler (`:633`) | — |
 | **Footer**: brand, menus, contact, newsletter, policies, payment icons | `sections/footer.liquid`, `snippets/social-links.liquid` | Section 19 (`:678`); block-print border `.band` (`:126`) | — | `sections/footer-group.json`; Footer menu in Admin; contact in Theme settings → Contact (address is just "Vashi, Navi Mumbai"; Hours is empty, so the timing line is hidden here and on the contact page) |
@@ -64,7 +64,7 @@ Order and default text: **`templates/index.json`**. Each row below is one entry 
 |---|---|---|---|---|---|
 | 1 | **Hero carousel**, 3 slides, auto-rotates every 2s (waits ~4s after mouse movement or a tap, then carries on) | `hero` | `sections/hero.liquid` | Section 9 Hero (`:379`), collage (`:420`), Sale + Story slides (section 27c, `:1052`) | `initHero()` (`:152`) |
 | 1a | ↳ Slide 1: "Slow prints for sunlit days" (arch photo, print close-up, badge, highlights) | block `slide-1` | `hero.liquid:89` (`slide` block) | `:374`–`:466` | — |
-| 1b | ↳ Slide 2: **Sale** ("Flat 10% off" on the first order, code FIRST10, photo, fabric swatches) | block `sale` | `hero.liquid:35` | `/* Sale slide */` (`:1126`) | — |
+| 1b | ↳ Slide 2: **Sale** ("Flat 10% off" sitewide, code FIRST10, "Shop the sale" → all products, photo, fabric swatches) | block `sale` | `hero.liquid:35` | `/* Sale slide */` (`:1126`) | — |
 | 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1169`) | — |
 | 1d | ↳ Slide dots | — | `hero.liquid:183` (`.hero__nav`) | `.hero__dot` (`:477`) | dot clicks in `initHero()` |
 | 1e | Muted pink-orange scrolling **ribbon** ("Hand block printed • Pure breathable cotton • …"), large size, right under the hero | `ribbon` | `sections/ticker.liquid` (colour scheme "blush", size "Large") | `.ticker` (`:1059`), `.ticker--large`, `.scheme-blush` (`:41`) | CSS animation only |
@@ -200,7 +200,7 @@ CSS: Section 25 Account (`:1003`). If the store switches to Shopify's *new custo
 
 ---
 
-## 9. Shared snippets (`reeshaya-theme/snippets/`)
+## 9. Shared snippets (`snippets/`)
 
 | Snippet | What it renders | Used by |
 |---|---|---|
@@ -235,7 +235,7 @@ CSS: Section 25 Account (`:1003`). If the store switches to Shopify's *new custo
 | Product card image ratio | Theme settings → Product cards |
 | Breakpoints | mobile-first; `750px` tablet, `990px` desktop, `1200px` wide |
 
-### Images bundled in `reeshaya-theme/assets/`
+### Images bundled in `assets/`
 
 | File | Used in |
 |---|---|
